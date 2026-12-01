@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从最终成功追溯哪一步该学 · 智能体记忆研究</title><link rel="stylesheet" href="assets/guide.css">
+<script src="assets/guide.js" defer></script></head><body>
+<a class="skip" href="#main">跳至正文</a><header class="top"><div class="wrap"><a class="brand" href="index.html">智能体记忆研究</a><nav class="nav" aria-label="主导航"><a href="index.html">研读入口</a> <a href="landscape.html">领域图谱</a> <a href="directions.html">选题评估</a> <a href="sources.html">资料索引</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="meta">P05 · HPO · ICML 2026 · PMLR 306</div><h1>从最终成功追溯哪一步该学</h1><p class="intro">同一次失败搜索中，查询 A 可能正确找到实体，查询 B 才走进死胡同。给两步同一个终局奖励很难区分贡献。HPO 从成功轨迹中提取事后分布，再给每个动作分配细粒度学习信号。</p><div class="actions"><a href="https://proceedings.mlr.press/v306/jiang26y.html">原始出版记录</a><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/jiang26y/jiang26y.pdf">官方 PDF</a><a href="https://github.com/Jiangzs1028/hpo">作者代码</a></div></div></section><main id="main" class="wrap"><div class="reading"><article><section class="panel"><h2>从结果到动作：利用事后信息训练长程语言智能体</h2><p class="muted" lang="en">From Outcomes to Actions: Leveraging Hindsight for Long-Horizon Language Agent Training</p><p><strong>中文摘要释义</strong>　稀疏的终局奖励很难公平评估中间动作。作者把成功续程诱导的状态–动作分布当作参照，在意图嵌入空间中估计逐步信号，与整段轨迹的优势结合。成功经验取自本轮采样或固定离线集合，作者在多跳问答和合成制作任务上进行比较。</p><ol class="flow" aria-label="方法流程"><li>采样轨迹</li><li>构造成功分布</li><li>意图空间传输</li><li>逐步策略更新</li></ol></section><div class="prose"><h2 id="从成功分布到逐步优势">从成功分布到逐步优势</h2>
+<ol>
+<li>在同一道题上采样多条轨迹，并计算终局奖励。保留实际到过的状态与动作对。</li>
+<li>用编码器把状态–动作映射为“意图”向量。分别构造策略访问的分布、成功续程对应的分布。在线版使用本轮成功样本；离线版从已有成功轨迹构造参考。</li>
+<li>在意图空间做最优传输，以对偶势给每一步定方向；把标准化的逐步优势与轨迹级优势加权，用 GRPO 型目标更新策略。测试时策略不读取未来结果。</li>
+</ol>
+<p>算法 1 可按两种噪声来读：终局分数对某一步太粗，嵌入空间的接近性又会把表面相近而后果不同的动作拉到一起。组合优势是二者之间的取舍。论文把离线成功库用于训练；若用同一道测试题的未来成功轨迹构建部署记忆，信息条件就变了。<a href="https://proceedings.mlr.press/v306/jiang26y.html">原文 §4、算法 1</a></p>
+<h2 id="两组可核对的对照">两组可核对的对照</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Qwen2.5-3B-Instruct</th>
+<th style="text-align: right;">SearchQA 七项平均，三种子</th>
+<th style="text-align: right;">TextCraft 成功率 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GRPO</td>
+<td style="text-align: right;">34.7 ± 1.5</td>
+<td style="text-align: right;">81</td>
+</tr>
+<tr>
+<td>HPO 在线</td>
+<td style="text-align: right;">37.5 ± 1.6</td>
+<td style="text-align: right;">84</td>
+</tr>
+<tr>
+<td>HPO 离线</td>
+<td style="text-align: right;">39.2 ± 0.8</td>
+<td style="text-align: right;">86</td>
+</tr>
+</tbody>
+</table></div>
+<p>离线库在同一组 rollout 全部失败时仍能提供逐步参照。解释这个收益时，应给基线相同的成功数据预算，还要把离线收集成本计入。论文的“额外开销约 0.8%”对应特定 7B 训练步的优势计算，不能直接换算成收集成功样本的总成本。<a href="https://arxiv.org/html/2607.16257v1">表 1、2 与图 6</a></p>
+<h2 id="对记忆研究的启发">对记忆研究的启发</h2>
+<p>把成功库视为候选“经验”，问两个分离的问题：政策经训练能否学会有效查询？冻结政策后，每题临时检索同一批经验又能否达到相同收益？一个最小设计包含 GRPO、等预算模仿成功轨迹、HPO、冻结模型加经验检索四组。按任务族切分，额外记录全失败采样组比例和策略真正使用经验的次数。</p>
+<p>作者提供 AgentGym、训练脚本与压缩训练集。复跑者先核对环境服务、检索器和参考轨迹的来源，再配置 CUDA、PyTorch、geomloss 等依赖。当前资料库保存训练和测试数据入口及指纹；表中结果来自论文。<a href="https://github.com/Jiangzs1028/hpo/tree/571a5cd4c8df9da9945ba08b8e6a19f09b1b55c0">固定版本的代码</a></p>
+<p>本地流式检查还发现，训练文件虽名为 <code>train_data.jsonl.zst</code>，解压后的 444,573,522 字节组成一个 JSON 数组。12,607 个训练 ID、6,125 个测试 ID 的字面交集为零；训练库共含 91,979 条奖励为 1 的成功轨迹，10,719 个训练项各有八条。ID 不相交仅排除了按该键的重合，语义近重复仍需单独检查。<a href="../experiments/hpo-data/result.json">逐档统计</a></p></div><figure class="chart"><h2>SearchQA · 七项平均</h2><p>表 1，Qwen2.5-3B-Instruct，三种子均值。</p><div class="bar"><span>GRPO</span><span aria-hidden="true" class="track"><i style="width:34.70%"></i></span><output>34.7</output></div><div class="bar"><span>在线 HPO</span><span aria-hidden="true" class="track"><i style="width:37.50%"></i></span><output>37.5</output></div><div class="bar"><span>离线 HPO</span><span aria-hidden="true" class="track"><i style="width:39.20%"></i></span><output>39.2</output></div></figure></article><aside class="aside" aria-label="本页索引"><b>本页内容</b><a href="#从成功分布到逐步优势">从成功分布到逐步优势</a><a href="#两组可核对的对照">两组可核对的对照</a><a href="#对记忆研究的启发">对记忆研究的启发</a><hr><a href="../research/notes/hpo.md">查看研读底稿</a><a href="sources.html">查看资料索引</a></aside></div></main>
+<footer class="foot"><div class="wrap"><a href="index.html">返回研读入口</a> <a href="methods.html">实验方法与术语</a> <a href="sources.html">原文与数据</a> · 2026-12-02</div></footer></body></html>
