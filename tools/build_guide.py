@@ -172,7 +172,7 @@ def sources():
             f'<h2>扩展阅读</h2><ol class="source-list">{"".join(other)}</ol>'
             '<h2>恢复本地资料</h2><p>在仓库根目录运行以下命令。PDF、数据与外部快照保存在 '
             '<code>materials/downloads/</code>。</p><pre><code>python3 tools/fetch_papers.py\npython3 tools/fetch_materials.py</code></pre>'
-            + link("../catalog/pdf-digests.json", "原文指纹") + " · " + link("../catalog/materials.json", "补充材料指纹")
+            + link("../catalog/references.bib", "导出 BibTeX") + " · " + link("../catalog/pdf-digests.json", "原文指纹") + " · " + link("../catalog/materials.json", "补充材料指纹")
             + " · " + link("../research/journal/search-results.json", "检索记录"))
     lead = f"七篇具名种子与 {len(fields)} 篇扩展研究。委托中另提两篇，未给出题名。扩展阅读独立编目。"
     frame("sources", "书目与下载", hero("书目与下载", lead, "研究资料"), body)
