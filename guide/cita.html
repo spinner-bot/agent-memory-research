@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>执行工具前，如何比较两种下一步？ · 智能体记忆研究</title><link rel="stylesheet" href="assets/guide.css">
+<script src="assets/guide.js" defer></script></head><body>
+<a class="skip" href="#main">跳至正文</a><header class="top"><div class="wrap"><a class="brand" href="index.html">智能体记忆研究</a><nav class="nav" aria-label="主导航"><a href="index.html">研读入口</a> <a href="landscape.html">领域图谱</a> <a href="directions.html">选题评估</a> <a href="sources.html">资料索引</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="meta">P06 · CITA · NeurIPS 2026 Poster（作者声明）；arXiv v1</div><h1>执行工具前，如何比较两种下一步？</h1><p class="intro">历史只记录智能体选过的调用。CITA 针对未选动作缺少结果的问题，构造同一上下文中的候选对，训练一个可在执行前调用的比较模型。它为研究“给定某条记忆后，会选哪一步”提供了动作侧的参照。</p><div class="actions"><a href="https://arxiv.org/abs/2610.02330v1">原始出版记录</a><a href="https://arxiv.org/pdf/2610.02330v1">官方 PDF</a></div></div></section><main id="main" class="wrap"><div class="reading"><article><section class="panel"><h2>行动之前先选择：面向长程工具型智能体的比较价值估计</h2><p class="muted" lang="en">Choosing Before Acting: Comparative Value Estimation for Long-Horizon Tool-Use Agents</p><p><strong>中文摘要释义</strong>　每段日志只含当时真正选择的工具调用。作者联合真实轨迹、贝叶斯工具图模拟与模型语义判断，训练比较模型来估计候选调用支持最终成功的程度。该模型既参与训练，也在动作前比较候选；三类工具基准分别评估选择质量和任务结果。</p><ol class="flow" aria-label="方法流程"><li>候选工具对</li><li>多源监督</li><li>价值与置信度</li><li>执行所选调用</li></ol></section><div class="prose"><h2 id="比较器从哪里获得监督">比较器从哪里获得监督</h2>
+<ol>
+<li>从实际轨迹取得动作与结果的锚点。对相同前缀提供替代调用，使差值有明确比较对象。</li>
+<li>用贝叶斯工具图模拟器生成更多分叉，再用模型的语义比较补充工具图难覆盖的判断。三种信号的可靠性可能不同。</li>
+<li>CIM 学习候选的价值、候选间差值与置信度。先用它引导 rollout、构造比较奖励训练策略，推理时再从候选里选调用。</li>
+</ol>
+<p>设任务为整理差旅报销，“查预订”与“提交报销”都是合法工具。若收据仍缺失，第二种调用可能让后续补正更费力。价值预测要捕捉这种延迟后果。若工具目录或状态转移规则已变，历史图中的边也可能失效。<a href="https://arxiv.org/html/2610.02330v1">原文 §3、附录 C</a></p>
+<h2 id="把收益和代价放到同一张表">把收益和代价放到同一张表</h2>
+<p>跨 Toolathlon、TOUCAN、TRAJECT-Bench 及两种骨干模型，表 3 把六个设置等权平均。完整方法 Tool F1 为 60.47%、任务成功率为 49.70%。去掉模拟分叉数据后为 51.78%、38.64%；去掉差值训练目标后为 54.86%、41.92%。模拟监督贡献大，也说明验证模拟器与真实转移的一致性很重要。</p>
+<p>附录表 9 在相同两张 H100 上给出另一种排序：SFT 每题 3.10 秒、每成功一题 13.00 秒；CITA 分别为 4.84 和 9.74 秒。前一个指标回答单次响应成本，后一个还受成功率影响。这是特定硬件与候选预算下的测量。<a href="https://arxiv.org/pdf/2610.02330v1">表 3、9</a></p>
+<h2 id="可检验的迁移">可检验的迁移</h2>
+<p>保持真实工具状态和候选动作集合不变，只更换记忆内容，观察 CIM 价值差与真实续跑回报差是否同号。为防止把生成候选的能力误当排序能力，应分别报告“正确动作是否出现在候选里”和“出现后是否排第一”。工具重命名、增加同义接口和改变前置条件应分别测试。</p>
+<p><strong>复现判定。</strong> 已取得带 NeurIPS 2026 Poster 作者声明的 v1 原文。当前未核实可直接恢复三路配对语料与训练环境的官方整包，因此主表尚属作者结果。与 CSI 对照时，CSI 把较重比较留在训练期，CITA 在部署期也要采样和打分。<a href="https://arxiv.org/abs/2610.02330v1">版本记录</a></p></div><figure class="chart"><h2>消融 · 平均任务成功率</h2><p>表 3，三项任务 × 两种骨干，单位为百分数。</p><div class="bar"><span>去掉模拟数据</span><span aria-hidden="true" class="track"><i style="width:38.64%"></i></span><output>38.64</output></div><div class="bar"><span>去掉差值损失</span><span aria-hidden="true" class="track"><i style="width:41.92%"></i></span><output>41.92</output></div><div class="bar"><span>完整 CITA</span><span aria-hidden="true" class="track"><i style="width:49.70%"></i></span><output>49.70</output></div></figure></article><aside class="aside" aria-label="本页索引"><b>本页内容</b><a href="#比较器从哪里获得监督">比较器从哪里获得监督</a><a href="#把收益和代价放到同一张表">把收益和代价放到同一张表</a><a href="#可检验的迁移">可检验的迁移</a><hr><a href="../research/notes/cita.md">查看研读底稿</a><a href="sources.html">查看资料索引</a></aside></div></main>
+<footer class="foot"><div class="wrap"><a href="index.html">返回研读入口</a> <a href="methods.html">实验方法与术语</a> <a href="sources.html">原文与数据</a> · 2026-12-02</div></footer></body></html>
