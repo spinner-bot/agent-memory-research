@@ -13,7 +13,7 @@ DOMAINS = ["actions", "code", "database", "math"]
 MODES = ("full", "concat", "sharded")
 
 
-def analyse():
+def analyse(merge_alias=False):
     cells = defaultdict(lambda: defaultdict(list))
     counts, ids = Counter(), set()
     conflicts = 0
@@ -29,7 +29,10 @@ def analyse():
                 conflicts += 1
             value = score if score is not None else flag
             assert value is not None
-            key = (domain, row["task_id"], row["assistant_model"])
+            model = row["assistant_model"]
+            if merge_alias and model == "llama3.1-8b-inst":
+                model = "llama3.1-8b-instruct"
+            key = (domain, row["task_id"], model)
             cells[key][row["conv_type"]].append(float(value))
             counts[domain] += 1
     rows = []
@@ -67,5 +70,6 @@ if __name__ == "__main__":
     result = {"source_revision": "b332e84b8abfb7ea337fb22c43e6896d53ef2767",
               "records_by_domain": counts, "unmatched_cells": skipped, "score_flag_disagreements": conflicts,
               "analysis": {d: summarize([r for r in rows if r["domain"] == d]) for d in DOMAINS},
-              "all": summarize(rows)}
+              "all": summarize(rows),
+              "alias_sensitivity": summarize(analyse(merge_alias=True)[0])}
     print(json.dumps(result, indent=2))
