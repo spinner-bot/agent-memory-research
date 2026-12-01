@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨任务经验何时应当拒用？ · 智能体记忆研究</title><link rel="stylesheet" href="assets/guide.css">
+<script src="assets/guide.js" defer></script></head><body>
+<a class="skip" href="#main">跳至正文</a><header class="top"><div class="wrap"><a class="brand" href="index.html">智能体记忆研究</a><nav class="nav" aria-label="主导航"><a href="index.html">研读入口</a> <a href="landscape.html">领域图谱</a> <a href="directions.html">选题评估</a> <a href="sources.html">资料索引</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="meta">研究综述 · 研究方向</div><h1>跨任务经验何时应当拒用？</h1><p class="intro">待检验假设。 给程序性经验附上适用前提，用可在行动前估计的信号决定“用、先验证、跳过”，可能在未见任务族中限制负迁移。要证明这一点，必须测记忆原本就无法改善的强模型，同时保留无记忆组。</p><div class="actions"></div></div></section><main id="main" class="wrap"><div class="reading"><article><div class="prose"><h2 id="为什么既有结果会给出相反建议">为什么既有结果会给出相反建议</h2>
+<p>ReasoningBank 用成功和失败经历抽象策略，说明原始轨迹并非唯一载体。经验复用研究在 ALFWorld、BabyAI 比较了同一经验用原轨迹或抽象策略表示时的前向迁移，发现难例受到的负面影响不成比例。MemTransfer 只改变起始姿态、路线是否可通或历史相关性，就能反转表示的排序。这些证据支持测试“适用条件”，也说明单一环境上学到的门限可能失效。<a href="https://arxiv.org/abs/2509.25140">ReasoningBank</a> · <a href="https://arxiv.org/abs/2604.27003">经验复用表 2–3</a> · <a href="https://arxiv.org/abs/2609.32313">MemTransfer</a></p>
+<p>最不利的先例来自部署与使用审计。AppWorld 上，强模型可能随指南增加继续获益，另一模型选约 29 条就优于全量约 199 条；有高支持度指南反而造成损害。MemUse 发现在其软件任务实验中，相关记忆也常未被使用，终局差距很小。检索和支持次数都不足以充当增量收益的金标。已有工作已检验过筛选、聚合和逐条影响，本选题只主张进一步检验<strong>跨模型、跨任务族的拒用校准</strong>。<a href="https://arxiv.org/abs/2611.26361">部署研究表 1–3</a> · <a href="https://arxiv.org/abs/2611.01718">MemUse 表 1–2</a></p>
+<h2 id="设计能推翻假设的试验">设计能推翻假设的试验</h2>
+<p>选两类可重置的任务，例如库存调拨和日程协调。在训练源域归纳含前提、建议动作、来源与反例的经验。在新域分别改变接口名称、真实业务前置条件或目标优先级。相同表述可能变得有害，改名也可能不影响语义。训练和测试不能共用任务模板或演示；每种模型只能看到预先分配给它的源经验。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th>控制变量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无经验、随机等长内容、原文近邻</td>
+<td>测模型原有能力、长度干扰和朴素知识迁移</td>
+</tr>
+<tr>
+<td>固定 top-k 指南、按支持次数挑选、全部指南</td>
+<td>检验简单门控以及模型容量效应</td>
+</tr>
+<tr>
+<td>相同候选 + 跳过/验证/采用</td>
+<td>只改变使用策略，记录额外验证调用</td>
+</tr>
+<tr>
+<td>已知适用性或结果的选择</td>
+<td>诊断上限；不得作为可部署对照</td>
+</tr>
+</tbody>
+</table></div>
+<p>固定测试快照与种子，交替注入或留空。同一题的配对结局分成「两边都成、只在注入后成、只在留空时成、两边都失败」。报告获益率与受害率，各用全部配对题作分母；再按是否采用报告条件风险与覆盖率。不能仅按观察到的成功轨迹选记忆。动作是否使用经验可由可执行检查或盲审判定，判断器给出相关性只能作为辅助指标。</p>
+<h2 id="如何决定是否继续">如何决定是否继续</h2>
+<p>在独立校准集选风险上限与代价权重后冻结，对未见任务族分别画风险–覆盖率曲线和每成功一题成本。与“总是跳过”及成本相同的固定 top-k 比较。若跨模型迁移必须为每个新环境重标和重训，计入该成本；若候选库大半内容与当前上下文重复，先做去重；若整体和高损失组都无可重复净收益，降级此方向。<strong>本项目尚无跨域拒用的实测效果。</strong></p></div></article><aside class="aside" aria-label="本页索引"><b>本页内容</b><a href="#为什么既有结果会给出相反建议">为什么既有结果会给出相反建议</a><a href="#设计能推翻假设的试验">设计能推翻假设的试验</a><a href="#如何决定是否继续">如何决定是否继续</a><hr><a href="../research/synthesis/transfer.md">查看研读底稿</a><a href="sources.html">查看资料索引</a></aside></div></main>
+<footer class="foot"><div class="wrap"><a href="index.html">返回研读入口</a> <a href="methods.html">实验方法与术语</a> <a href="sources.html">原文与数据</a> · 2026-12-02</div></footer></body></html>

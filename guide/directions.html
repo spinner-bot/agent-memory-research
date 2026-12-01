@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三个值得区分的研究下注 · 智能体记忆研究</title><link rel="stylesheet" href="assets/guide.css">
+<script src="assets/guide.js" defer></script></head><body>
+<a class="skip" href="#main">跳至正文</a><header class="top"><div class="wrap"><a class="brand" href="index.html">智能体记忆研究</a><nav class="nav" aria-label="主导航"><a href="index.html">研读入口</a> <a href="landscape.html">领域图谱</a> <a href="directions.html" aria-current="page">选题评估</a> <a href="sources.html">资料索引</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="meta">研究综述 · 优先级与反证</div><h1>三个值得区分的研究下注</h1><p class="intro">优先考虑“多次压缩后的选择性回取”。原因是已有方法和强基线都很清楚，而且一次实验就可能推翻想法。另两项分别研究旧事实何时还能用于动作、旧经验何时应该拒绝使用。排序是本项目的判断，证据截至 2026-12-02；每项都有明确的降级条件。</p><div class="actions"></div></div></section><main id="main" class="wrap"><div class="reading"><article><div class="prose"><div class="scroll"><table>
+<thead>
+<tr>
+<th>顺位与问题</th>
+<th>最近的已知覆盖</th>
+<th>仍要测的量</th>
+<th>成本和决策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · 多次压缩后的回取</td>
+<td>RECAP 已做单点风险控制；PAIR 已做配对续跑</td>
+<td>连续多次编辑、真实回取和缓存代价下，每题受害风险</td>
+<td>中；先做可恢复环境，两种策略共享轨迹</td>
+</tr>
+<tr>
+<td>2 · 区分事实的历史价值与可行动性</td>
+<td>STALE、Supersede、TRACE 已做隐式更新、学习和重新加入</td>
+<td>解析器出错、更新有延迟时，同时满足历史问答与当前动作的代价</td>
+<td>中低；最容易形成反例及精确状态金标</td>
+</tr>
+<tr>
+<td>3 · 跨任务经验的选择性拒用</td>
+<td>ReasoningBank、MemTransfer 和逐条使用审计已有结果</td>
+<td>未见任务族与不同模型上，控制负迁移的覆盖率和净回报</td>
+<td>中高；需要并行无记忆对照及多个任务族</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="选择依据">选择依据</h3>
+<ul>
+<li><strong>信息增量。</strong> 候选 1 能连接单步删除实验与整条轨迹；候选 2 若只给事实加时间戳，已有进展使增量很小；候选 3 的相邻工作最多，只有跨域外推和拒用校准都成立才有独立价值。</li>
+<li><strong>证据距离。</strong> CICL 的合成干预已本地复现，StateComp 的成本已从表格复算；其余跨论文数字来自作者。QA、导航、软件任务三种证据不能相互替代。很多近期结果还是单组预印本。</li>
+<li><strong>机会成本。</strong> 短历史或单次低风险问答优先跑完整前缀和原文 RAG；若任一已达到给定成本下的最佳效果，则保留简单系统并发表负结果也合理。<a href="https://arxiv.org/abs/2610.30755">Raw-RAG</a> · <a href="https://arxiv.org/abs/2608.15008">受控的机制比较</a></li>
+</ul>
+<h3 id="怎么决定是否投入下一批算力">怎么决定是否投入下一批算力</h3>
+<p>每个课题先写下<strong>目标场景、损失、观测单位、最小有用收益</strong>，再看测试集。共用无记忆、完整前缀、原文检索、等预算简单策略，并固定骨干、工具版本和外部调用预算。阈值用训练/校准任务选择，最终测试锁定。报告效应大小、任务簇配对区间、覆盖率和各场景最差组。若样本不足以排除有意义的损害，记录“不确定”，不把未显著当作等效。</p>
+<h3 id="深入阅读">深入阅读</h3>
+<ul>
+<li><a href="recovery.html">多次压缩后何时回取原文</a></li>
+<li><a href="validity.html">旧事实还可不可以驱动动作</a></li>
+<li><a href="transfer.html">哪一次跨任务经验应当拒用</a></li>
+</ul></div></article><aside class="aside" aria-label="本页索引"><b>本页内容</b><a href="#选择依据">选择依据</a><a href="#怎么决定是否投入下一批算力">怎么决定是否投入下一批算力</a><a href="#深入阅读">深入阅读</a><hr><a href="../research/synthesis/directions.md">查看研读底稿</a><a href="sources.html">查看资料索引</a></aside></div></main>
+<footer class="foot"><div class="wrap"><a href="index.html">返回研读入口</a> <a href="methods.html">实验方法与术语</a> <a href="sources.html">原文与数据</a> · 2026-12-02</div></footer></body></html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多次压缩后，什么信号值得一次原文回取？ · 智能体记忆研究</title><link rel="stylesheet" href="assets/guide.css">
+<script src="assets/guide.js" defer></script></head><body>
+<a class="skip" href="#main">跳至正文</a><header class="top"><div class="wrap"><a class="brand" href="index.html">智能体记忆研究</a><nav class="nav" aria-label="主导航"><a href="index.html">研读入口</a> <a href="landscape.html">领域图谱</a> <a href="directions.html">选题评估</a> <a href="sources.html">资料索引</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="meta">研究综述 · 研究方向</div><h1>多次压缩后，什么信号值得一次原文回取？</h1><p class="intro">待检验假设。 在可还原的任务里，保留低成本出处指针，并只在操作依赖重新出现时读取原文，可能减少连续压缩导致的错误。比较时要把原文读回、工具调用与前缀缓存重建全部计价。</p><div class="actions"></div></div></section><main id="main" class="wrap"><div class="reading"><article><div class="prose"><h2 id="已有工作把边界推到了哪里">已有工作把边界推到了哪里</h2>
+<ul>
+<li><strong>为什么值得试。</strong> StateComp 的 260 题显示工作历史常有可压缩部分；CICL 的删减实验说明极少数证据控制了特定任务的上下文 F1。这两个现象同时出现时，统一缩短全部历史可能动错位置。<a href="https://arxiv.org/html/2609.27298v1">StateComp 表 A6–A7</a> · <a href="https://arxiv.org/html/2606.08151v4">CICL 表 4</a></li>
+<li><strong>最接近的路线。</strong> PAIR 已从一个压缩边界成对续跑，并用诊断调整摘要模板；RECAP 用独立任务包筛选受风险约束的 KEEP/COMPRESS/DROP 策略，其证书针对冻结的单检查点实验。可逆性本身也有先例，CWL 用带类型和依赖边的事件按可恢复性逐级驱逐。贡献需定位在多次编辑的在途依赖和回取策略。<a href="https://arxiv.org/html/2609.36526v1">PAIR §3.2、附录 D.6</a> · <a href="https://arxiv.org/abs/2610.22897">RECAP 原文</a> · <a href="https://arxiv.org/abs/2606.11213">CWL</a></li>
+<li><strong>足以动摇预期的结果。</strong> 恢复审计在 LongMemEval-S 强制恢复金标，80k 预算下不同删减策略的部分误差仍可救回，8k 下恢复修正的错误均属于原证据已被逐出的类别。金标恢复给了理想读者一个提示，实际部署时未必知道何时或去哪找。RECAP 在一个骨干上匹配成功率时无条件续程提示成本仅节省 2.13%，额外回取可能吃掉节省额。<a href="https://arxiv.org/abs/2609.08279">恢复审计表 1</a> · <a href="https://arxiv.org/abs/2610.22897">RECAP</a></li>
+</ul>
+<h2 id="最小实验怎样区分三种解释">最小实验怎样区分三种解释</h2>
+<p>选择订单或办公模拟器，保存后端快照、原始工具返回以及下一步可见信息。按任务族保留测试集，标出同一证据被先后引用的次数。检查点只依赖前缀，随机改变未来是否再次需要这条证据；避免用未来金标触发部署回取。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完整历史，同一执行预算</td>
+<td>能力锚点；超窗口部分单独报告</td>
+</tr>
+<tr>
+<td>定期摘要，或 StateComp 风格连续片段门控</td>
+<td>分离时机收益与格式收益</td>
+</tr>
+<tr>
+<td>相同摘要 + 永远按需搜索原文 / 固定间隔回取</td>
+<td>检验廉价规则是否已足够</td>
+</tr>
+<tr>
+<td>相同摘要 + 学习式回取</td>
+<td>候选机制；同一预算下与简单策略比较</td>
+</tr>
+<tr>
+<td>金标指针 + 金标时刻回取</td>
+<td>仅作诊断上界，量化可挽回空间</td>
+</tr>
+</tbody>
+</table></div>
+<p>两层估计：先从配对快照计算“单次压缩/恢复”回报差，再从任务起点独立跑完所有动作，测干预改变后续访问分布的累积效应。保留全程零恢复、一次恢复、多次恢复分层；层间比较属于描述，主效应按预先分组的完整任务估计。</p>
+<h2 id="读数与退出条件">读数与退出条件</h2>
+<p>主指标为每题成功差及用户定义的最大容许退化；次指标为端到端总 token、工具成本、P95 延迟、每成功一题成本。若有真实前缀缓存，记录命中率和失效后重算时间。以任务簇配对重采样，分别给预算紧张组与重复依赖组的误差。若金标恢复本身几乎不救题，优先研究摘要内容或阅读器；若普通原文 RAG 已达到风险–成本前沿，降级学习式门控；若只有单次配对成立，放弃整程保证。<strong>本项目暂无多次回取的实测增益。</strong></p></div></article><aside class="aside" aria-label="本页索引"><b>本页内容</b><a href="#已有工作把边界推到了哪里">已有工作把边界推到了哪里</a><a href="#最小实验怎样区分三种解释">最小实验怎样区分三种解释</a><a href="#读数与退出条件">读数与退出条件</a><hr><a href="../research/synthesis/recovery.md">查看研读底稿</a><a href="sources.html">查看资料索引</a></aside></div></main>
+<footer class="foot"><div class="wrap"><a href="index.html">返回研读入口</a> <a href="methods.html">实验方法与术语</a> <a href="sources.html">原文与数据</a> · 2026-12-02</div></footer></body></html>
