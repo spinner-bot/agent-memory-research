@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何区分“记得”、“用上”和“有用”？ · 智能体记忆研究</title><link rel="stylesheet" href="assets/guide.css">
+<script src="assets/guide.js" defer></script></head><body>
+<a class="skip" href="#main">跳至正文</a><header class="top"><div class="wrap"><a class="brand" href="index.html">智能体记忆研究</a><nav class="nav" aria-label="主导航"><a href="index.html">研读入口</a> <a href="landscape.html">领域图谱</a> <a href="directions.html">选题评估</a> <a href="sources.html">资料索引</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="meta">研究综述 · 指标与双语术语</div><h1>如何区分“记得”、“用上”和“有用”？</h1><p class="intro">同一条记忆，可能被成功检索，却没有改变动作；也可能改变了正确动作，却因为后续另一处错误而没有改变终局。研究的第一步是规定干预发生在哪一个环节，以及希望估计什么。</p><div class="actions"></div></div></section><main id="main" class="wrap"><div class="reading"><article><div class="prose"><h2 id="四个位置四种读数">四个位置，四种读数</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>可操作的问题</th>
+<th>推荐记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>写入、保持</td>
+<td>必需证据在状态更新后是否仍可恢复？</td>
+<td>原文 ID、版本、前驱、持久存储、是否可取回</td>
+</tr>
+<tr>
+<td>读取、组装</td>
+<td>给定当前前缀，证据是否进入预算、排第几？</td>
+<td>Recall@k、MRR、输入 tokens、关键条件是否留存</td>
+</tr>
+<tr>
+<td>动作使用</td>
+<td>条目是否仅重复已可见内容？注入后工具或参数是否变化？</td>
+<td>候选集合、实际调用、证据定位、动作差</td>
+</tr>
+<tr>
+<td>整题收益</td>
+<td>独立完成任务时是否多做对了题，成本怎样变化？</td>
+<td>成功差、失败类型、输入输出与工具费用、延迟、尾部损失</td>
+</tr>
+</tbody>
+</table></div>
+<p>金标证据在库中却进不了上下文时，应优先改检索；强制交给模型后仍答错，就需查证据格式、读取器和任务判据。在记录轨迹中观察到“随后采取某动作”只能提示归因；若能恢复状态，用配对干预估计边际收益更直接。<a href="https://arxiv.org/abs/2609.08279">恢复审计</a> · <a href="https://arxiv.org/abs/2611.01718">MemUse</a> · <a href="https://aclanthology.org/2026.findings-emnlp.1532/">CSI</a></p>
+<h2 id="一次手算的配对实验">一次手算的配对实验</h2>
+<p>假设 100 道<strong>教学用虚构题</strong>在同一初始状态上各跑两次：有/无记忆都成功 51 题；只有注入后成功 12 题；只有留空时成功 9 题；都失败 28 题。注入组成功率 63%，留空组 60%，平均差 +3 个百分点。与此同时，有 9% 的题因处理而从成转败。若只比较总体正确率，两种相反效应被相减掉。</p>
+<p>给救回一题赋值 1，伤害一题代价为 2，则忽略 token 费时每题净效用为 (12−2×9)/100 = −0.06。成本权重应由任务事先确定。用同一批被试题计算配对区间；一个订单模板生成的十种改写不是十个独立模板。先按模板簇重采样，再汇总配对差。调阈值的任务应与最终报告隔离。</p>
+<h2 id="从近邻召回到受预算的上下文">从近邻召回到受预算的上下文</h2>
+<p>稀疏检索用关键词匹配，对工具名、错误码、主键很有用；稠密检索适合改述，但可能把交换了实体或否定词的句子排得很近。两路先召回、再重排是强对照。若正确证据根本不在候选池内，后面的重排器再强也无法修复召回上限。相同 k 的两组还要对齐实际输入 token 和重排费用。原文和摘要宜保存相同证据 ID，才能测“召回了来源却丢了关键条件”。<a href="https://arxiv.org/html/2606.08151v4">CICL 表 3</a> · <a href="https://arxiv.org/abs/2610.30755">Raw-RAG 消融</a></p>
+<h2 id="长程策略最容易混淆的三种成本">长程策略最容易混淆的三种成本</h2>
+<p><strong>峰值窗口</strong>等于运行过程中单次可见上下文的最大值。<strong>累计流量</strong>把每次模型调用的输入输出都加起来，摘要与判断器也要算。<strong>真实单题成本</strong>还受缓存读写价格、工具服务和建索引费用影响。若一次建库成本为 W，每题多付读取成本 R，块在 N 道题复用，则每题分摊 W/N + R。另记 P50、P95 墙钟延迟；不同并发度下不能用 token 数直接推断任务完成时间。<a href="https://proceedings.mlr.press/v306/sun26x.html">FoldGRPO 表 1</a> · <a href="https://arxiv.org/html/2609.27298v1">StateComp 表 A7</a> · <a href="https://arxiv.org/abs/2609.24971">DolphinBench</a></p>
+<h2 id="双语速查">双语速查</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>本项目用语</th>
+<th>操作性区分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>working / episodic / procedural memory</td>
+<td>工作 / 情景 / 程序性记忆</td>
+<td>本轮工作集、过去发生的具体事件、可复用步骤</td>
+</tr>
+<tr>
+<td>counterfactual continuation</td>
+<td>反事实续跑</td>
+<td>从同一可恢复现场开始，仅替换一个干预，再执行后续步骤</td>
+</tr>
+<tr>
+<td>credit assignment</td>
+<td>信用分配</td>
+<td>终局回报如何归给较早状态与动作</td>
+</tr>
+<tr>
+<td>hindsight distribution</td>
+<td>事后分布</td>
+<td>已知续程成功时状态–动作的分布；训练可见</td>
+</tr>
+<tr>
+<td>retrieval / utilization</td>
+<td>召回 / 使用</td>
+<td>证据进入输入，以及它是否影响行动</td>
+</tr>
+<tr>
+<td>negative transfer</td>
+<td>负迁移</td>
+<td>使用旧经验比无经验的配对条件更差</td>
+</tr>
+<tr>
+<td>abstention / coverage</td>
+<td>拒用 / 覆盖率</td>
+<td>对多少样本选择介入；要与介入后的损害一起解释</td>
+</tr>
+<tr>
+<td>summary commitment</td>
+<td>提交摘要替换</td>
+<td>摘要真正进入活跃历史的那一步，可与候选筛选分离</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="如何复核一次论文主张">如何复核一次论文主张</h2>
+<p>先读方法图，再只读一张主表和一个反例。把数据版本、骨干、对照、指标分母、可用未来信息写在同一页。做一次最小重算后，再读附录里的划分和成本。若取不到作者的模型输出，区分“复现了程序行为”“复核了数据与算术”“独立复跑了完整基准”。本资料库将三者分别标注。</p></div></article><aside class="aside" aria-label="本页索引"><b>本页内容</b><a href="#四个位置四种读数">四个位置，四种读数</a><a href="#一次手算的配对实验">一次手算的配对实验</a><a href="#从近邻召回到受预算的上下文">从近邻召回到受预算的上下文</a><a href="#长程策略最容易混淆的三种成本">长程策略最容易混淆的三种成本</a><a href="#双语速查">双语速查</a><a href="#如何复核一次论文主张">如何复核一次论文主张</a><hr><a href="../research/synthesis/methods.md">查看研读底稿</a><a href="sources.html">查看资料索引</a></aside></div></main>
+<footer class="foot"><div class="wrap"><a href="index.html">返回研读入口</a> <a href="methods.html">实验方法与术语</a> <a href="sources.html">原文与数据</a> · 2026-12-02</div></footer></body></html>
