@@ -1,0 +1,76 @@
+{
+  "url": "https://huggingface.co/datasets/microsoft/lost_in_conversation/resolve/b6b71f418423c61cef0f439c610a4a655cc0e2d5/lost_in_conversation.json",
+  "sha256": "692d588c17c878dce1593c816e0d755582b6e73ae0f6c2fb5148defab2082b9f",
+  "records": 627,
+  "by_task": {
+    "actions": {
+      "n": 105,
+      "median": 6,
+      "shards": {
+        "4": 13,
+        "5": 31,
+        "6": 44,
+        "7": 12,
+        "8": 1,
+        "9": 2,
+        "10": 2
+      }
+    },
+    "code": {
+      "n": 100,
+      "median": 7.0,
+      "shards": {
+        "4": 9,
+        "5": 12,
+        "6": 21,
+        "7": 19,
+        "8": 21,
+        "9": 9,
+        "10": 9
+      }
+    },
+    "data2text": {
+      "n": 120,
+      "median": 6.0,
+      "shards": {
+        "6": 102,
+        "7": 18
+      }
+    },
+    "database": {
+      "n": 107,
+      "median": 4,
+      "shards": {
+        "3": 6,
+        "4": 68,
+        "5": 27,
+        "6": 4,
+        "7": 2
+      }
+    },
+    "math": {
+      "n": 103,
+      "median": 5,
+      "shards": {
+        "4": 22,
+        "5": 30,
+        "6": 26,
+        "7": 14,
+        "8": 9,
+        "9": 1,
+        "12": 1
+      }
+    },
+    "summary": {
+      "n": 92,
+      "median": 7.0,
+      "shards": {
+        "6": 36,
+        "7": 27,
+        "8": 12,
+        "9": 10,
+        "10": 7
+      }
+    }
+  }
+}
