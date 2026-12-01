@@ -1,0 +1,21 @@
+{
+  "archive_format": "single JSON array",
+  "training_records": 12607,
+  "unique_training_ids": 12607,
+  "test_records": 6125,
+  "unique_test_ids": 6125,
+  "overlapping_item_ids": 0,
+  "success_bank_size_histogram": {
+    "1": 526,
+    "2": 312,
+    "3": 275,
+    "4": 208,
+    "5": 165,
+    "6": 219,
+    "7": 183,
+    "8": 10719
+  },
+  "success_bank_reward_counts": {
+    "1.0": 91979
+  }
+}
