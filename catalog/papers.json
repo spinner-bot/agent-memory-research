@@ -4,10 +4,11 @@
     "slug": "cicl",
     "title": "Decision-Aware Memory Cards: Counterfactual-Inspired Context Selection and Compression for Tool-Using LLM Agents",
     "authors": "Xinyu Guan; Qianyang Zhao; Yuming Deng",
-    "edition": "ICONIP 2026（作者自报接收）；arXiv v4",
-    "source": "https://arxiv.org/abs/2606.08151v4",
+    "edition": "ICONIP 2026 · Springer；研读 arXiv v4",
+    "source": "https://link.springer.com/chapter/10.1007/978-981-92-8140-4_14",
     "pdf": "https://arxiv.org/pdf/2606.08151v4",
-    "code": "https://github.com/stephen-guan-researcher/CICL"
+    "code": "https://github.com/stephen-guan-researcher/CICL",
+    "preprint": "https://arxiv.org/abs/2606.08151v4"
   },
   {
     "id": "P02",
@@ -54,10 +55,11 @@
     "slug": "cita",
     "title": "Choosing Before Acting: Comparative Value Estimation for Long-Horizon Tool-Use Agents",
     "authors": "Yu Li; Zheng Zhang; Xin Liu; Shengtian Yang; Guangfeng Cai; Lei Feng",
-    "edition": "NeurIPS 2026 Poster（作者声明）；arXiv v1",
+    "edition": "NeurIPS 2026 Poster；研读 arXiv v1",
     "source": "https://arxiv.org/abs/2610.02330v1",
     "pdf": "https://arxiv.org/pdf/2610.02330v1",
-    "code": ""
+    "code": "",
+    "publication": "https://neurips.cc/Downloads/2026"
   },
   {
     "id": "P07",

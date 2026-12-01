@@ -4,12 +4,12 @@
 
 | 原始提示 | 核查过程与结论 |
 |---|---|
-| Decision-Aware Memory Cards | 以 arXiv 版本记录核对；摘要检索会同时命中早期数值和 v4。最终引用 v4 的表 3–7。作者在版本记录中声明 ICONIP 接收 |
+| Decision-Aware Memory Cards | 以 arXiv 版本记录核对；摘要检索会同时命中早期数值和 v4。最终引用 v4 的表 3–7。先以作者声明定位，后在 Springer 核实 ICONIP 正式章节，页 186–200，DOI 10.1007/978-981-92-8140-4_14 |
 | EMCLP-CSI | 按完整题名追至 ACL Anthology；正式卷名是 Findings of EMNLP。表 2 给出三个环境，表 7 给出默认训练参数 |
 | ICLR-LLMs Get Lost | 作者项目页、ICLR 正式记录、GitHub 与 Hugging Face 数据互相核对。OpenReview 的 PDF 请求遭遇 HTTP 403，改用正式 ICLR PDF |
 | ICML-FlodGRPO | PMLR 第 306 卷核对，算法拼作 FoldGRPO。出版记录的标题与早期 arXiv 的 LLM/连字符写法略有差别 |
 | ICML-HPO | PMLR 同卷及作者仓库交叉确认；运行环境和原始训练数据包通过固定 Git 提交定位 |
-| NeurIPS-CITA | arXiv v1 作者备注写明 NeurIPS 2026 Poster；沿完整题名及作者检索代码，未核实可直接复跑整套训练的公开包 |
+| NeurIPS-CITA | arXiv v1 作者备注写明 NeurIPS 2026 Poster，另在大会官方 Downloads 目录核对同题海报记录 152373；沿完整题名及作者检索代码，未核实可直接复跑整套训练的公开包 |
 | StateComp | arXiv v1 正文与附录 A1–A12 分开核查；未把匿名评审页或聚合站预测当作接收决定 |
 
 所有七篇均有 PDF。工作站最初用 pypdf 5.9.0 抽取，发现 CSI 本地文本层大部分缺失；用出版方页面交叉阅读，并改用 PyMuPDF 1.28.2，成功提取全部 14 页。两种抽取保存在原文旁的 `.txt` 和 `.text.txt` 文件。排版造成的双栏错序或表格混行以 PDF/出版方 HTML 核对。
