@@ -28,7 +28,9 @@ def fetch(paper, expected):
     if not target.exists():
         with tempfile.NamedTemporaryFile(dir=DEST, delete=False) as out:
             out.write(data)
-        Path(out.name).replace(target)
+        staged = Path(out.name)
+        staged.chmod(0o644)
+        staged.replace(target)
     return name, {"bytes": len(data), "sha256": digest}
 
 
