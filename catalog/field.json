@@ -1,0 +1,356 @@
+[
+  {
+    "id": "2303.11366",
+    "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+    "authors": [
+      "Shinn, Noah",
+      "Cassano, Federico",
+      "Berman, Edward",
+      "Gopinath, Ashwin",
+      "Narasimhan, Karthik",
+      "Yao, Shunyu"
+    ],
+    "published": "2023/03/20",
+    "source": "https://arxiv.org/abs/2303.11366v4",
+    "fulltext": null
+  },
+  {
+    "id": "2310.08560",
+    "title": "MemGPT: Towards LLMs as Operating Systems",
+    "authors": [
+      "Packer, Charles",
+      "Wooders, Sarah",
+      "Lin, Kevin",
+      "Fang, Vivian",
+      "Patil, Shishir G.",
+      "Stoica, Ion",
+      "Gonzalez, Joseph E."
+    ],
+    "published": "2023/10/12",
+    "source": "https://arxiv.org/abs/2310.08560v2",
+    "fulltext": null
+  },
+  {
+    "id": "2402.17753",
+    "title": "Evaluating Very Long-Term Conversational Memory of LLM Agents",
+    "authors": [
+      "Maharana, Adyasha",
+      "Lee, Dong-Ho",
+      "Tulyakov, Sergey",
+      "Bansal, Mohit",
+      "Barbieri, Francesco",
+      "Fang, Yuwei"
+    ],
+    "published": "2024/02/27",
+    "source": "https://arxiv.org/abs/2402.17753v1",
+    "fulltext": null
+  },
+  {
+    "id": "2410.10813",
+    "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+    "authors": [
+      "Wu, Di",
+      "Wang, Hongwei",
+      "Yu, Wenhao",
+      "Zhang, Yuwei",
+      "Chang, Kai-Wei",
+      "Yu, Dong"
+    ],
+    "published": "2024/10/14",
+    "source": "https://arxiv.org/abs/2410.10813v2",
+    "fulltext": null
+  },
+  {
+    "id": "2509.25140",
+    "title": "ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory",
+    "authors": [
+      "Ouyang, Siru",
+      "Yan, Jun",
+      "Hsu, I-Hung",
+      "Chen, Yanfei",
+      "Jiang, Ke",
+      "Wang, Zifeng",
+      "Han, Rujun",
+      "Le, Long T.",
+      "Daruki, Samira",
+      "Tang, Xiangru",
+      "Tirumalashetty, Vishy",
+      "Lee, George",
+      "Rofouei, Mahsan",
+      "Lin, Hangfei",
+      "Han, Jiawei",
+      "Lee, Chen-Yu",
+      "Pfister, Tomas"
+    ],
+    "published": "2025/09/29",
+    "source": "https://arxiv.org/abs/2509.25140v2",
+    "fulltext": null
+  },
+  {
+    "id": "2510.00615",
+    "title": "ACON: Optimizing Context Compression for Long-horizon LLM Agents",
+    "authors": [
+      "Kang, Minki",
+      "Chen, Wei-Ning",
+      "Han, Dongge",
+      "Inan, Huseyin A.",
+      "Wutschitz, Lukas",
+      "Chen, Yanzhi",
+      "Sim, Robert",
+      "Rajmohan, Saravan"
+    ],
+    "published": "2025/10/01",
+    "source": "https://arxiv.org/abs/2510.00615v3",
+    "fulltext": null
+  },
+  {
+    "id": "2604.27003",
+    "title": "When Continual Learning Moves to Memory: A Study of Experience Reuse in LLM Agents",
+    "authors": [
+      "Hu, Qisheng",
+      "Long, Quanyu",
+      "Wang, Wenya"
+    ],
+    "published": "2026/04/29",
+    "source": "https://arxiv.org/abs/2604.27003v1",
+    "fulltext": "https://arxiv.org/html/2604.27003v1"
+  },
+  {
+    "id": "2605.06527",
+    "title": "STALE: Can LLM Agents Know When Their Memories Are No Longer Valid?",
+    "authors": [
+      "Chao, Hanxiang",
+      "Bai, Yihan",
+      "Sheng, Rui",
+      "Li, Tianle",
+      "Sun, Yushi"
+    ],
+    "published": "2026/05/07",
+    "source": "https://arxiv.org/abs/2605.06527v1",
+    "fulltext": "https://arxiv.org/html/2605.06527v1"
+  },
+  {
+    "id": "2605.12493",
+    "title": "LongMemEval-V2: Evaluating Long-Term Agent Memory Toward Experienced Colleagues",
+    "authors": [
+      "Wu, Di",
+      "Ji, Zixiang",
+      "Kawatkar, Asmi",
+      "Kwan, Bryan",
+      "Gu, Jia-Chen",
+      "Peng, Nanyun",
+      "Chang, Kai-Wei"
+    ],
+    "published": "2026/05/12",
+    "source": "https://arxiv.org/abs/2605.12493v1",
+    "fulltext": null
+  },
+  {
+    "id": "2606.11213",
+    "title": "Beyond Compaction: Structured Context Eviction for Long-Horizon Agents",
+    "authors": [
+      "Semenov, Andrew",
+      "Dorofeev, Svyatoslav"
+    ],
+    "published": "2026/05/01",
+    "source": "https://arxiv.org/abs/2606.11213v1",
+    "fulltext": "https://arxiv.org/html/2606.11213v1"
+  },
+  {
+    "id": "2606.27472",
+    "title": "Supersede: Diagnosing and Training the Memory-Update Gap in LLM Agents",
+    "authors": [
+      "Patel, Vedant"
+    ],
+    "published": "2026/06/25",
+    "source": "https://arxiv.org/abs/2606.27472v1",
+    "fulltext": "https://arxiv.org/html/2606.27472v1"
+  },
+  {
+    "id": "2608.15008",
+    "title": "Harness the Memory: A Holistic Evaluation of Memory Substrates in Memory Agents",
+    "authors": [
+      "Huang, Wei-Chieh",
+      "Zhang, Weizhi",
+      "Wu, Yuchen",
+      "Chen, Yankai",
+      "Jiang, Eric Hanchen",
+      "Yang, Wooseong",
+      "Yang, Yiwei",
+      "Zou, Henry Peng",
+      "Zhang, Hanrong",
+      "Wu, Ying Nian",
+      "Wu, Haolun",
+      "Chang, Kai-Wei",
+      "Yu, Philip S.",
+      "Liu, Xue",
+      "Caliskan, Aylin"
+    ],
+    "published": "2026/08/15",
+    "source": "https://arxiv.org/abs/2608.15008v2",
+    "fulltext": null
+  },
+  {
+    "id": "2609.08279",
+    "title": "What Eviction Destroys: A Restore-Counterfactual Audit of Forgetting in Agent Memory",
+    "authors": [
+      "Shen, Chen"
+    ],
+    "published": "2026/09/08",
+    "source": "https://arxiv.org/abs/2609.08279v1",
+    "fulltext": "https://arxiv.org/html/2609.08279v1"
+  },
+  {
+    "id": "2609.23466",
+    "title": "RPMem: Learning Long-Term Recurrent Parametric Memory Across Sessions for LLM Agents",
+    "authors": [
+      "Zhao, Fanyu",
+      "Cao, Ruike",
+      "Dong, Liang",
+      "Yao, Fugen",
+      "Xu, Jian",
+      "Jiang, Guanjun",
+      "Li, Yinsheng",
+      "Zhao, Yifei",
+      "Zhang, Han"
+    ],
+    "published": "2026/09/20",
+    "source": "https://arxiv.org/abs/2609.23466v4",
+    "fulltext": null
+  },
+  {
+    "id": "2609.24971",
+    "title": "DolphinBench: Mapping the Pareto Frontier of Agent Memory",
+    "authors": [
+      "Rathi, Soumil",
+      "Yadav, Deshraj",
+      "Singh, Taranjeet"
+    ],
+    "published": "2026/09/21",
+    "source": "https://arxiv.org/abs/2609.24971v2",
+    "fulltext": null
+  },
+  {
+    "id": "2609.32313",
+    "title": "MemTransfer: Benchmarking Memory Beyond Matched Experience in Embodied Decision-Making",
+    "authors": [
+      "Tang, Haiming",
+      "Dai, Xianjie",
+      "Shao, Gujie",
+      "Guo, Zuyi",
+      "Li, Jingguang",
+      "Ma, Kailang",
+      "Tang, Yihong",
+      "Huang, Heye"
+    ],
+    "published": "2026/09/26",
+    "source": "https://arxiv.org/abs/2609.32313v2",
+    "fulltext": "https://arxiv.org/html/2609.32313v2"
+  },
+  {
+    "id": "2609.33517",
+    "title": "TRACE: Governing Memory Validity in Evolving Multi-Agent Systems",
+    "authors": [
+      "Xiong, Wenjun",
+      "Zhang, Shengtao",
+      "Gu, Shangding",
+      "Tang, Bo",
+      "Li, Zhiyu",
+      "Xiong, Feiyu",
+      "Wen, Ying",
+      "Wen, Muning"
+    ],
+    "published": "2026/09/27",
+    "source": "https://arxiv.org/abs/2609.33517v1",
+    "fulltext": "https://arxiv.org/html/2609.33517v1"
+  },
+  {
+    "id": "2609.36526",
+    "title": "Adapting Context Compression for Long-Horizon Agents with Counterfactual Continuations",
+    "authors": [
+      "Min, Guanghui",
+      "Wu, Liang",
+      "Shi, Mingjia",
+      "He, Yinhan",
+      "Darbari, Mayank",
+      "Hong, Liangjie",
+      "Chen, Chen"
+    ],
+    "published": "2026/09/29",
+    "source": "https://arxiv.org/abs/2609.36526v1",
+    "fulltext": "https://arxiv.org/html/2609.36526v1"
+  },
+  {
+    "id": "2610.22897",
+    "title": "When to Forget: Risk-Controlled Context Adaptation for Long-Horizon Agents",
+    "authors": [
+      "Chen, Chenle",
+      "Wei, Yangbo",
+      "Zheng, Zhijie",
+      "Su, Zhenyu",
+      "Wang, Qifan",
+      "Qian, Junhong",
+      "Yao, Chao",
+      "Wu, Chen",
+      "He, Lei"
+    ],
+    "published": "2026/10/16",
+    "source": "https://arxiv.org/abs/2610.22897v1",
+    "fulltext": "https://arxiv.org/pdf/2610.22897v1"
+  },
+  {
+    "id": "2610.30755",
+    "title": "Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Than We Thought",
+    "authors": [
+      "Bao, Zhengye",
+      "Zhang, Shengtao",
+      "Zhang, Haokai",
+      "Lou, Shiqi",
+      "Wen, Muning",
+      "Luo, Minnan"
+    ],
+    "published": "2026/10/22",
+    "source": "https://arxiv.org/abs/2610.30755v1",
+    "fulltext": "https://arxiv.org/html/2610.30755v1"
+  },
+  {
+    "id": "2611.01718",
+    "title": "Delivered, Not Used: Evaluating Agent Memory at Its Point of Use",
+    "authors": [
+      "Xu, Changran",
+      "Li, Zeju",
+      "Xu, Qiang"
+    ],
+    "published": "2026/11/01",
+    "source": "https://arxiv.org/abs/2611.01718v1",
+    "fulltext": "https://arxiv.org/html/2611.01718v1"
+  },
+  {
+    "id": "2611.17338",
+    "title": "When Should LLM Agents Forget? Memory Filtering Under Query-Critical Resolver Errors",
+    "authors": [
+      "Vinayaka, Samarth"
+    ],
+    "published": "2026/08/30",
+    "source": "https://arxiv.org/abs/2611.17338v1",
+    "fulltext": "https://arxiv.org/html/2611.17338v1"
+  },
+  {
+    "id": "2611.26361",
+    "title": "How Much Should an Agent Remember? Deployment Lessons from Self-Distilled Memory for LLM Agents",
+    "authors": [
+      "Jayaram, K. R.",
+      "Isahagian, Vatche",
+      "Aravindan, Aswath Vaithinathan",
+      "Muthusamy, Vinod",
+      "Oum, Punleuk",
+      "Fang, Gaodan",
+      "Ulewicz, Michal",
+      "Thomas, Gegi",
+      "Duesterwald, Evelyn"
+    ],
+    "published": "2026/11/19",
+    "source": "https://arxiv.org/abs/2611.26361v1",
+    "fulltext": "https://arxiv.org/html/2611.26361v1"
+  }
+]
