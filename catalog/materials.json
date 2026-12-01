@@ -334,5 +334,53 @@
     "bytes": 30521543,
     "sha256": "692d588c17c878dce1593c816e0d755582b6e73ae0f6c2fb5148defab2082b9f",
     "dynamic_html": false
+  },
+  {
+    "group": "data",
+    "path": "data/lost-viewer/actions.jsonl",
+    "url": "https://raw.githubusercontent.com/lost-in-conversation/lost-in-conversation.github.io/b332e84b8abfb7ea337fb22c43e6896d53ef2767/viewer/logs/actions.jsonl",
+    "bytes": 3514673,
+    "sha256": "3dc9bd119b36619492e391bd8624d1a861f6bd5f4ac87d55ce9c554cccce8a40",
+    "dynamic_html": false
+  },
+  {
+    "group": "data",
+    "path": "data/lost-viewer/code.jsonl",
+    "url": "https://raw.githubusercontent.com/lost-in-conversation/lost-in-conversation.github.io/b332e84b8abfb7ea337fb22c43e6896d53ef2767/viewer/logs/code.jsonl",
+    "bytes": 7447735,
+    "sha256": "211e5048ee0d59499d21ea379f461ce2a294fa369fad44536376a632e1bb2f9a",
+    "dynamic_html": false
+  },
+  {
+    "group": "data",
+    "path": "data/lost-viewer/database.jsonl",
+    "url": "https://raw.githubusercontent.com/lost-in-conversation/lost-in-conversation.github.io/b332e84b8abfb7ea337fb22c43e6896d53ef2767/viewer/logs/database.jsonl",
+    "bytes": 4994349,
+    "sha256": "6412810638a176c7a98e9997134e8d85bb1997e07c5bdb9ff2e6e81ace338761",
+    "dynamic_html": false
+  },
+  {
+    "group": "data",
+    "path": "data/lost-viewer/math.jsonl",
+    "url": "https://raw.githubusercontent.com/lost-in-conversation/lost-in-conversation.github.io/b332e84b8abfb7ea337fb22c43e6896d53ef2767/viewer/logs/math.jsonl",
+    "bytes": 3494809,
+    "sha256": "9842a6cf76d5b29d591e74b7df243cd14c7b109c670ed96980d32dd9a3cdfca4",
+    "dynamic_html": false
+  },
+  {
+    "group": "data",
+    "path": "data/lost-viewer/selected.jsonl",
+    "url": "https://raw.githubusercontent.com/lost-in-conversation/lost-in-conversation.github.io/b332e84b8abfb7ea337fb22c43e6896d53ef2767/viewer/logs/selected.jsonl",
+    "bytes": 155466,
+    "sha256": "dbfe8173e18f2fe5462b755179e5ff16429f38e112bfc30bdaefae40418b5434",
+    "dynamic_html": false
+  },
+  {
+    "group": "code",
+    "path": "code/lost-viewer.js",
+    "url": "https://raw.githubusercontent.com/lost-in-conversation/lost-in-conversation.github.io/b332e84b8abfb7ea337fb22c43e6896d53ef2767/viewer/script.js",
+    "bytes": 18920,
+    "sha256": "9a4fee46dcc486e355e5a53e53e8aad3ac0e4dce396dfdb4250bf7b4cc878f44",
+    "dynamic_html": false
   }
 ]
