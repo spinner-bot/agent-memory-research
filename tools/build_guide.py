@@ -103,6 +103,16 @@ def article(slug, paper=None):
 <p id="budget-result" aria-live="polite">CICL 0.425 · VanillaRAG 0.525 · 差 -0.100</p></section>"""
     else:
         label = "研究综述 · " + SYNTHESIS[slug][1]
+        if slug == "landscape":
+            panel = """<section class="panel"><h2>一条记忆要经过的四个位置</h2>
+<ol class="flow"><li>写入来源与时间</li><li>更新或压缩</li><li>召回并交给策略</li><li>动作与后果</li></ol>
+<p>在每个位置固定其余环节，才能区分丢失、漏检索和未使用。</p></section>"""
+        elif slug == "methods":
+            extra = """<section class="exercise"><h2>错误动作有多贵？</h2>
+<p>沿用正文的虚构配对样本：每百题救回 12 题、伤害 9 题。</p>
+<label for="loss-weight">一次伤害相当于几次获益 · <output id="loss-value">2</output></label>
+<input id="loss-weight" type="range" min="0" max="4" value="2" step="0.25">
+<p id="net-value" aria-live="polite">每百题净效用 −6.00</p></section>"""
     aside = (f'<aside class="aside" aria-label="本页索引"><b>本页内容</b>{toc}<hr>'
              f'{link(os.path.relpath(path, OUT), "查看研读底稿")}{link("sources.html","查看资料索引")}</aside>')
     body = f'<div class="reading"><article>{panel}<div class="prose">{text}</div>{extra}</article>{aside}</div>'

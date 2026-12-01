@@ -26,3 +26,15 @@ if (budget) {
   budget.addEventListener("input", update);
   update();
 }
+
+const lossWeight = document.querySelector("#loss-weight");
+if (lossWeight) {
+  const update = () => {
+    const weight = Number(lossWeight.value);
+    document.querySelector("#loss-value").textContent = weight;
+    document.querySelector("#net-value").textContent =
+      "每百题净效用 " + (12 - 9 * weight).toFixed(2);
+  };
+  lossWeight.addEventListener("input", update);
+  update();
+}
