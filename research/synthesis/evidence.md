@@ -1,6 +1,6 @@
 # 哪些结果在这台工作站上得到了验证？
 
-两组 CICL 实验从作者代码启动；另外三项检查针对公开指令集、成功轨迹库和论文表格。下面的对照保留了复跑差异，便于判断哪种主张可作为新项目的起点。
+两组 CICL 实验从作者代码启动；复算作者发布的多轮对话轨迹后，另对公开指令集、成功轨迹库和论文表格做了三项检查。下面的对照保留了复跑差异，便于判断哪种主张可作为新项目的起点。
 
 ## CICL 的删减消融复现到三位小数
 
@@ -27,6 +27,10 @@
 
 差值以论文三位小数为参照。已核对预算、评估题数、版本与数据生成参数。作者的默认 runner 将之前多个选择器的运行作为后续历史，并在 CICL 步之后把运行记忆写回图；表 4 的删减入口有自己的历史构造。公开源码提交在 2026-06，采用的论文 v4 在 2026-09。未取得主表生成时的逐项输出，无法把偏差归因于种子、历史或实现差异中的某一个。保留原始运行供定位。[九种选择器结果](../../experiments/cicl-ranking/metrics.csv) · [原始日志归档](../../experiments/cicl-ranking/run-logs.tar.gz) · [重跑说明](../../experiments/cicl-ranking/README.md)
 
+## 多轮对话的公开结果子集
+
+从作者查看器读取四类、共 3,600 段日志，按原始模型名与题目匹配三种输入条件。逐域的 SHARDED−FULL 绝对差为动作 −42.00、代码 −17.00、数据库 −58.67、数学 −29.14 个百分点。先在题内平均模型，再等权汇总 40 道题，总差 −36.70 个百分点。每域仅十道可见样题，结论限定在该公开子集。两种读数均存在时 score 与 is_correct 无冲突。详细导读区分了精选样本、模型别名与论文原始口径。[对话导读](../../guide/lost.html) · [运行脚本](../../experiments/lost-viewer/run.py) · [配对结果](../../experiments/lost-viewer/result.json)
+
 ## 三项独立的低成本核查
 
 | 检查对象 | 操作 | 结果 / 证据边界 |
@@ -44,6 +48,7 @@ python3 tools/fetch_papers.py
 python3 tools/fetch_materials.py --group data
 PYTHONHASHSEED=0 python3 experiments/cicl-removal/run.py
 python3 experiments/lost-shards/run.py
+python3 experiments/lost-viewer/run.py
 python3 experiments/hpo-data/run.py
 python3 experiments/state-tokens/run.py
 ```
