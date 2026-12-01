@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>哪些结果在这台工作站上得到了验证？ · 智能体记忆研究</title><link rel="stylesheet" href="assets/guide.css">
+<script src="assets/guide.js" defer></script></head><body>
+<a class="skip" href="#main">跳至正文</a><header class="top"><div class="wrap"><a class="brand" href="index.html">智能体记忆研究</a><nav class="nav" aria-label="主导航"><a href="index.html">研读入口</a> <a href="landscape.html">领域图谱</a> <a href="directions.html">选题评估</a> <a href="sources.html">资料索引</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="meta">研究综述 · 复现与数据</div><h1>哪些结果在这台工作站上得到了验证？</h1><p class="intro">两组 CICL 实验从作者代码启动；另外三项检查针对公开指令集、成功轨迹库和论文表格。下面的对照保留了复跑差异，便于判断哪种主张可作为新项目的起点。</p><div class="actions"></div></div></section><main id="main" class="wrap"><div class="reading"><article><div class="prose"><h2 id="cicl-的删减消融复现到三位小数">CICL 的删减消融复现到三位小数</h2>
+<p>固定作者仓库 14fa658、Python 3.10.12、合成 v3 生成种子 7、随机删减种子 11。50 条规则各派生 5 道评估题。每题在预算 400 下配对运行三个条件，共 750 条观测。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>表 4 条件</th>
+<th style="text-align: right;">原文 Context F1</th>
+<th style="text-align: right;">本地 Context F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>保留选集</td>
+<td style="text-align: right;">0.245</td>
+<td style="text-align: right;">0.245000</td>
+</tr>
+<tr>
+<td>随机删一个</td>
+<td style="text-align: right;">0.205</td>
+<td style="text-align: right;">0.204571</td>
+</tr>
+<tr>
+<td>删效用最高者</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000000</td>
+</tr>
+</tbody>
+</table></div>
+<p>三个值在论文给出的精度内一致。按规则簇重抽样 5,000 次，保留减去删最高项的 95% 百分位区间是 [0.239, 0.250]。这是模拟器内的证据集合分数。<a href="../experiments/cicl-removal/run.py">执行脚本</a> · <a href="../experiments/cicl-removal/paired.csv">750 条配对记录</a> · <a href="../experiments/cicl-removal/result.json">摘要 JSON</a> · <a href="https://arxiv.org/html/2606.08151v4">原文表 4</a></p>
+<h2 id="更换为主实验入口后表-6-只部分对齐">更换为主实验入口后，表 6 只部分对齐</h2>
+<p>沿用生成的同一批 250 题，以作者默认 runner 串行执行九种选择器，预算改为 120。完整运行记录了 2,250 条轨迹。VanillaRAG 的 F1 仍高于 CICL，但若干绝对数值不符。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>选择器</th>
+<th style="text-align: right;">表 6 v3</th>
+<th style="text-align: right;">本地 Context F1</th>
+<th style="text-align: right;">本地减论文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CICL</td>
+<td style="text-align: right;">0.425</td>
+<td style="text-align: right;">0.365667</td>
+<td style="text-align: right;">−0.059333</td>
+</tr>
+<tr>
+<td>VanillaRAG</td>
+<td style="text-align: right;">0.525</td>
+<td style="text-align: right;">0.519724</td>
+<td style="text-align: right;">−0.005276</td>
+</tr>
+<tr>
+<td>AutoContextKG</td>
+<td style="text-align: right;">0.406</td>
+<td style="text-align: right;">0.405695</td>
+<td style="text-align: right;">−0.000305</td>
+</tr>
+<tr>
+<td>OracleGold</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000000</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>差值以论文三位小数为参照。已核对预算、评估题数、版本与数据生成参数。作者的默认 runner 将之前多个选择器的运行作为后续历史，并在 CICL 步之后把运行记忆写回图；表 4 的删减入口有自己的历史构造。公开源码提交在 2026-06，采用的论文 v4 在 2026-09。未取得主表生成时的逐项输出，无法把偏差归因于种子、历史或实现差异中的某一个。保留原始运行供定位。<a href="../experiments/cicl-ranking/metrics.csv">九种选择器结果</a> · <a href="../experiments/cicl-ranking/run-logs.tar.gz">原始日志归档</a> · <a href="../experiments/cicl-ranking/README.md">重跑说明</a></p>
+<h2 id="三项独立的低成本核查">三项独立的低成本核查</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>检查对象</th>
+<th>操作</th>
+<th>结果 / 证据边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lost in Conversation 指令集</td>
+<td>固定 HF 版本，按任务逐条统计 shards</td>
+<td>627 条，六类；这些输入没有模型得分</td>
+</tr>
+<tr>
+<td>HPO 成功库</td>
+<td>流式解压并解析训练数组、比对测试 ID</td>
+<td>12,607 个训练项、91,979 条成功轨迹；6,125 个测试 ID 与训练 ID 无字面交集</td>
+</tr>
+<tr>
+<td>StateComp 表 A7</td>
+<td>从四个领域的 agent/summary 明细重算</td>
+<td>698,167,232 → 333,239,366 tokens，节省 52.2694%；没有运行路由模型</td>
+</tr>
+</tbody>
+</table></div>
+<p>公开指令集、HPO 训练包及二者的固定 SHA-256 均已归档。StateComp 算术依据附录的汇总值，无法从这些计数计算逐题区间。<a href="../experiments/lost-shards/result.json">Lost 数据统计</a> · <a href="../experiments/hpo-data/result.json">HPO 核查</a> · <a href="../experiments/state-tokens/result.json">StateComp 核查</a></p>
+<h2 id="在仓库根目录重跑">在仓库根目录重跑</h2>
+<pre><code class="language-bash">python3 tools/fetch_papers.py
+python3 tools/fetch_materials.py --group data
+PYTHONHASHSEED=0 python3 experiments/cicl-removal/run.py
+python3 experiments/lost-shards/run.py
+python3 experiments/hpo-data/run.py
+python3 experiments/state-tokens/run.py
+</code></pre>
+<p>HPO 核查另需系统命令 zstd。CICL 第一次运行会获取固定版本作者代码；已有对应缓存时可离线运行。表 6 的脚本入口与参数见上方“重跑说明”。每个实验的 stdout 可与仓库中的结果对照。</p>
+<h2 id="重训练的可行性">重训练的可行性</h2>
+<p>CSI 需要可还原的三种环境和离线专家；CITA 还需要配对语料与工具图。FoldGRPO 的公开重实现依赖搜索索引及执行环境，HPO 依赖 AgentGym 等服务。StateComp 完整标签、权重与作者运行轨迹本轮未核实。工作站检查时八张 GPU 均已有显存占用。本轮选择能用 CPU 验证的论文主张，保留公开入口与环境说明。<a href="https://github.com/sunnweiwei/FoldAgent">FoldAgent</a> · <a href="https://github.com/Jiangzs1028/hpo">HPO</a> · <a href="https://arxiv.org/abs/2609.27298v1">StateComp</a></p></div></article><aside class="aside" aria-label="本页索引"><b>本页内容</b><a href="#cicl-的删减消融复现到三位小数">CICL 的删减消融复现到三位小数</a><a href="#更换为主实验入口后表-6-只部分对齐">更换为主实验入口后，表 6 只部分对齐</a><a href="#三项独立的低成本核查">三项独立的低成本核查</a><a href="#在仓库根目录重跑">在仓库根目录重跑</a><a href="#重训练的可行性">重训练的可行性</a><hr><a href="../research/synthesis/evidence.md">查看研读底稿</a><a href="sources.html">查看资料索引</a></aside></div></main>
+<footer class="foot"><div class="wrap"><a href="index.html">返回研读入口</a> <a href="methods.html">实验方法与术语</a> <a href="sources.html">原文与数据</a> · 2026-12-02</div></footer></body></html>
