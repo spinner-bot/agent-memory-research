@@ -1,0 +1,72 @@
+[
+  {
+    "id": "P01",
+    "slug": "cicl",
+    "title": "Decision-Aware Memory Cards: Counterfactual-Inspired Context Selection and Compression for Tool-Using LLM Agents",
+    "authors": "Xinyu Guan; Qianyang Zhao; Yuming Deng",
+    "edition": "ICONIP 2026（作者自报接收）；arXiv v4",
+    "source": "https://arxiv.org/abs/2606.08151v4",
+    "pdf": "https://arxiv.org/pdf/2606.08151v4",
+    "code": "https://github.com/stephen-guan-researcher/CICL"
+  },
+  {
+    "id": "P02",
+    "slug": "csi",
+    "title": "Counterfactual Selective Imitation for Long-Horizon Agents",
+    "authors": "Chunlin Yu; Ruiqi Xu; Huan Li; Chuliang Weng",
+    "edition": "Findings of EMNLP 2026",
+    "source": "https://aclanthology.org/2026.findings-emnlp.1532/",
+    "pdf": "https://aclanthology.org/2026.findings-emnlp.1532.pdf",
+    "code": ""
+  },
+  {
+    "id": "P03",
+    "slug": "lost",
+    "title": "LLMs Get Lost In Multi-Turn Conversation",
+    "authors": "Philippe Laban; Hiroaki Hayashi; Yingbo Zhou; Jennifer Neville",
+    "edition": "ICLR 2026",
+    "source": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/59f6421e64707225fdf5b28840679a07-Abstract-Conference.html",
+    "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/59f6421e64707225fdf5b28840679a07-Paper-Conference.pdf",
+    "code": "https://github.com/microsoft/lost_in_conversation"
+  },
+  {
+    "id": "P04",
+    "slug": "fold",
+    "title": "Scaling Long-Horizon Agent via Context Folding",
+    "authors": "Weiwei Sun; Miao Lu; Zhan Ling; Kang Liu; Xuesong Yao; Yiming Yang; Jiecao Chen",
+    "edition": "ICML 2026 · PMLR 306",
+    "source": "https://proceedings.mlr.press/v306/sun26x.html",
+    "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/sun26x/sun26x.pdf",
+    "code": "https://github.com/sunnweiwei/FoldAgent"
+  },
+  {
+    "id": "P05",
+    "slug": "hpo",
+    "title": "From Outcomes to Actions: Leveraging Hindsight for Long-Horizon Language Agent Training",
+    "authors": "Zishang Jiang; Tingyun Li; Jinyi Han; Xinyi Wang; Sihang Jiang; Yizhou Ying; Xiaojun Meng; Jiansheng Wei; Jiaqing Liang; Yanghua Xiao",
+    "edition": "ICML 2026 · PMLR 306",
+    "source": "https://proceedings.mlr.press/v306/jiang26y.html",
+    "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/jiang26y/jiang26y.pdf",
+    "code": "https://github.com/Jiangzs1028/hpo"
+  },
+  {
+    "id": "P06",
+    "slug": "cita",
+    "title": "Choosing Before Acting: Comparative Value Estimation for Long-Horizon Tool-Use Agents",
+    "authors": "Yu Li; Zheng Zhang; Xin Liu; Shengtian Yang; Guangfeng Cai; Lei Feng",
+    "edition": "NeurIPS 2026 Poster（作者声明）；arXiv v1",
+    "source": "https://arxiv.org/abs/2610.02330v1",
+    "pdf": "https://arxiv.org/pdf/2610.02330v1",
+    "code": ""
+  },
+  {
+    "id": "P07",
+    "slug": "state",
+    "title": "StateComp: Learning When to Compress History in Long Horizon Agents",
+    "authors": "Mingxuan Wang; Hongyue Chen; Yinglong Guo; Fei Luo; Chao Ning; Bo Wang; Guorun Yao; Yanbiao Ma; Jungong Han",
+    "edition": "arXiv v1",
+    "source": "https://arxiv.org/abs/2609.27298v1",
+    "pdf": "https://arxiv.org/pdf/2609.27298v1",
+    "code": ""
+  }
+]
