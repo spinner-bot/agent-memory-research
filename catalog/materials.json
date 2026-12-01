@@ -1,0 +1,338 @@
+[
+  {
+    "group": "field",
+    "path": "field/2303.11366.html",
+    "url": "https://arxiv.org/abs/2303.11366",
+    "bytes": 43184,
+    "sha256": "b218d29df0a0b750337cbaddef0568f0c9fc209590e8a2e9bbf92b7269a27059",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2310.08560.html",
+    "url": "https://arxiv.org/abs/2310.08560",
+    "bytes": 42540,
+    "sha256": "fa7328c6c6b801fa1b9b6a5dd76fb1d2a8afddfc6e33bb2dd58978462bc6906f",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2402.17753.html",
+    "url": "https://arxiv.org/abs/2402.17753",
+    "bytes": 43425,
+    "sha256": "b7d1ec916335d5fbd6f1eea114dcd82f4ff1cf2ecff537ccac06eb0dc5d85d5b",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2410.10813.html",
+    "url": "https://arxiv.org/abs/2410.10813",
+    "bytes": 42768,
+    "sha256": "dacf98510d9040d56d4e49dea3dda1a73781a4381701536b127e91d8d8288cee",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2509.25140.html",
+    "url": "https://arxiv.org/abs/2509.25140",
+    "bytes": 45853,
+    "sha256": "316bd9f4a9e078b5ea654ee202a61312940884b4e4cedea4b95e0a5f8c670e44",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2510.00615.html",
+    "url": "https://arxiv.org/abs/2510.00615",
+    "bytes": 42795,
+    "sha256": "3cfa464cbf52a0dfe041910f824b621958f9ad338ab0dffbcd719fd2c2029dbe",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2604.27003.html",
+    "url": "https://arxiv.org/abs/2604.27003",
+    "bytes": 41775,
+    "sha256": "3a13e5833053c9173ff297943a65df8d36f4b3e221139ec4b5a6edb207509ec0",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2604.27003-full.html",
+    "url": "https://arxiv.org/html/2604.27003v1",
+    "bytes": 309850,
+    "sha256": "781e67697455ae3bd5d549310ce6759d4eab6076de2e1d57c0d0b88a22976b01",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2605.06527.html",
+    "url": "https://arxiv.org/abs/2605.06527",
+    "bytes": 42300,
+    "sha256": "38bfd57372e3e32dd1a177d99db6cbf10358b1d3a49fd8061d9ed647537952ec",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2605.06527-full.html",
+    "url": "https://arxiv.org/html/2605.06527v1",
+    "bytes": 946447,
+    "sha256": "40f697fd967829fee710917a5e8754067c2d4b0d5d477c4a3da80ddb268d5393",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2605.12493.html",
+    "url": "https://arxiv.org/abs/2605.12493",
+    "bytes": 43457,
+    "sha256": "eab838cad3bb49cb31ab08d37993002896d84ccca7cc06a56b8c67118b448373",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2606.11213.html",
+    "url": "https://arxiv.org/abs/2606.11213",
+    "bytes": 41314,
+    "sha256": "7993212b4ffe1f188277968be387127d970e07149ee48bb66988c8e91048054c",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2606.11213-full.html",
+    "url": "https://arxiv.org/html/2606.11213v1",
+    "bytes": 160719,
+    "sha256": "7812efdaa7afa825c163e72afb06cb7f3c429fc98f3a97dac6af349e3022b263",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2606.27472.html",
+    "url": "https://arxiv.org/abs/2606.27472",
+    "bytes": 43432,
+    "sha256": "886286863139202265802ac280bf4485f8770b66957e4fe61ae6a372b145a8d6",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2606.27472-full.html",
+    "url": "https://arxiv.org/html/2606.27472v1",
+    "bytes": 164364,
+    "sha256": "bc09090996d34efda213d3c43f850dde9c236bb5ada4644b9ed2cf6cddd5e771",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2608.15008.html",
+    "url": "https://arxiv.org/abs/2608.15008",
+    "bytes": 44096,
+    "sha256": "6a2d671349ddf19759c5b01e013c57a70ba268e6dd316c3ab23e7303b6e33ffe",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2609.08279.html",
+    "url": "https://arxiv.org/abs/2609.08279",
+    "bytes": 42329,
+    "sha256": "d429e0c146a5083487694877a8537d836154245ff8212f83a97bca87724e4ad5",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2609.08279-full.html",
+    "url": "https://arxiv.org/html/2609.08279v1",
+    "bytes": 160630,
+    "sha256": "e4fe5f645a80690ef7fa3c40048b1828e62ea70ceeddd205e57a699ab2b60003",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2609.23466.html",
+    "url": "https://arxiv.org/abs/2609.23466",
+    "bytes": 43957,
+    "sha256": "cae05e3261656e559f61638046bbee0258b50605774c5978c8e34ebc39610be6",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2609.24971.html",
+    "url": "https://arxiv.org/abs/2609.24971",
+    "bytes": 41454,
+    "sha256": "47527ebcf724e06f301b8b33b06666681ae5b18a8e11e642291007e83d0c7eb7",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2609.32313.html",
+    "url": "https://arxiv.org/abs/2609.32313",
+    "bytes": 42398,
+    "sha256": "748e3455f1f980708478748bf767456547f818a4fe64687350b3f8dcb283978e",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2609.32313-full.html",
+    "url": "https://arxiv.org/html/2609.32313v2",
+    "bytes": 265411,
+    "sha256": "da0ba57170cd6d429e18fc12bc072e80edc1d2c94306986fe7100d43358617ab",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2609.33517.html",
+    "url": "https://arxiv.org/abs/2609.33517",
+    "bytes": 44075,
+    "sha256": "0fb94440da6ace91b63315164f8508bee368c183f561892433e41e34f9bf449a",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2609.33517-full.html",
+    "url": "https://arxiv.org/html/2609.33517v1",
+    "bytes": 665453,
+    "sha256": "e4430cf4496405da930b6a8c78dd0018dd35aacf24302a40ad22b05dfa5af9b4",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2609.36526.html",
+    "url": "https://arxiv.org/abs/2609.36526",
+    "bytes": 42625,
+    "sha256": "33eb5a06ad54b14d75daeff8d8b3f09e6d4cd06d6dcf45bdc4e5b86e8c895f8f",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2609.36526-full.html",
+    "url": "https://arxiv.org/html/2609.36526v1",
+    "bytes": 978194,
+    "sha256": "526777156755679cdaa08a6d5d6a3f18d251b2edd431a55eb4abda995a15b7b9",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2610.22897.html",
+    "url": "https://arxiv.org/abs/2610.22897",
+    "bytes": 42074,
+    "sha256": "7c7c581e6c05b98373992fd5de62ac4c6665e515bcb2b788efeb7376acff6f6c",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2610.22897-full.pdf",
+    "url": "https://arxiv.org/pdf/2610.22897v1",
+    "bytes": 2940485,
+    "sha256": "8f793d9bb064b0fb13cb4524b2eb9a855c4cc0baac0088b569db39f912411136",
+    "dynamic_html": false
+  },
+  {
+    "group": "field",
+    "path": "field/2610.30755.html",
+    "url": "https://arxiv.org/abs/2610.30755",
+    "bytes": 41095,
+    "sha256": "5a8546b650ea30139cb004cc49dc6b5a323ac7099abfff949a7f41ce6b219c9e",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2610.30755-full.html",
+    "url": "https://arxiv.org/html/2610.30755v1",
+    "bytes": 1470473,
+    "sha256": "a2f01677802a1d0c4fd16c9c9539be3fa201249161370999339bd34e1d035a86",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2611.01718.html",
+    "url": "https://arxiv.org/abs/2611.01718",
+    "bytes": 40102,
+    "sha256": "7ad67a4fedc10af0090dd069199d56031d8609898ef31197259d638506f0d7d5",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2611.01718-full.html",
+    "url": "https://arxiv.org/html/2611.01718v1",
+    "bytes": 393255,
+    "sha256": "b74f32977def44f3ef15152710f4f3de78962ece5b1af5277eaf1cfea061be87",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2611.17338.html",
+    "url": "https://arxiv.org/abs/2611.17338",
+    "bytes": 39787,
+    "sha256": "04897c8d9bf5522b48977189ea8f1911439c1d181b2ebe36a06a67e9cd30e118",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2611.17338-full.html",
+    "url": "https://arxiv.org/html/2611.17338v1",
+    "bytes": 246185,
+    "sha256": "b8945416ade1e77768fe4e1c9da16074070d3bcf9762c40d0aaf22b44dad505c",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2611.26361.html",
+    "url": "https://arxiv.org/abs/2611.26361",
+    "bytes": 43585,
+    "sha256": "972f1d27af2577f12d38f923d0eda8a1cea072c05128aabdb712fec6cd8afc40",
+    "dynamic_html": true
+  },
+  {
+    "group": "field",
+    "path": "field/2611.26361-full.html",
+    "url": "https://arxiv.org/html/2611.26361v1",
+    "bytes": 141745,
+    "sha256": "141f19d7d3ebe8191cb19a5d98398f418686b99939e566c12ccd6da6eaf7dd7d",
+    "dynamic_html": true
+  },
+  {
+    "group": "code",
+    "path": "code/fold-README.md",
+    "url": "https://raw.githubusercontent.com/sunnweiwei/FoldAgent/58a2d6964ecebe99940529eace50a0558901b8a5/README.md",
+    "bytes": 4967,
+    "sha256": "6c5aa072614371f70986ef7f5a2d789243a39085df33205a44a2fa389cee02f4",
+    "dynamic_html": false
+  },
+  {
+    "group": "code",
+    "path": "code/hpo-README.md",
+    "url": "https://raw.githubusercontent.com/Jiangzs1028/hpo/571a5cd4c8df9da9945ba08b8e6a19f09b1b55c0/README.md",
+    "bytes": 3521,
+    "sha256": "d293a02c40cb2fc49420fd36717e635f93320252b33441b8499125a70596c699",
+    "dynamic_html": false
+  },
+  {
+    "group": "code",
+    "path": "code/lost-README.md",
+    "url": "https://raw.githubusercontent.com/microsoft/lost_in_conversation/c865793fe34a929d316119b0451d01bd9183bcfd/README.md",
+    "bytes": 13522,
+    "sha256": "be2b808dbad104e280e56f1f45448f50f324f27e6fe77a44af5ba7f79f2589ed",
+    "dynamic_html": false
+  },
+  {
+    "group": "data",
+    "path": "data/hpo/train_data.jsonl.zst",
+    "url": "https://raw.githubusercontent.com/Jiangzs1028/hpo/571a5cd4c8df9da9945ba08b8e6a19f09b1b55c0/data/train_data.jsonl.zst",
+    "bytes": 21471347,
+    "sha256": "c7646158cc9e49a3ee36a181953c47183d6a0da0e0df4a5417bf5b8b78673488",
+    "dynamic_html": false
+  },
+  {
+    "group": "data",
+    "path": "data/hpo/test_data.json",
+    "url": "https://raw.githubusercontent.com/Jiangzs1028/hpo/571a5cd4c8df9da9945ba08b8e6a19f09b1b55c0/data/test_data.json",
+    "bytes": 246352,
+    "sha256": "1bb2e78bd566842d07cd9a3338a8d3c0a3c22022a43c36fd17e6a4a16126d92c",
+    "dynamic_html": false
+  },
+  {
+    "group": "data",
+    "path": "data/lost.json",
+    "url": "https://huggingface.co/datasets/microsoft/lost_in_conversation/resolve/b6b71f418423c61cef0f439c610a4a655cc0e2d5/lost_in_conversation.json",
+    "bytes": 30521543,
+    "sha256": "692d588c17c878dce1593c816e0d755582b6e73ae0f6c2fb5148defab2082b9f",
+    "dynamic_html": false
+  }
+]
