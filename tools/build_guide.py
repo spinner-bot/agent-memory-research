@@ -7,6 +7,7 @@ import re
 from urllib.parse import unquote, urlsplit
 
 import markdown
+from markdown.extensions.toc import slugify_unicode
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "guide"
@@ -19,6 +20,7 @@ SYNTHESIS = {
     "validity": ("旧事实的行动资格", "研究方向"),
     "transfer": ("跨任务经验拒用", "研究方向"),
     "methods": ("实验方法", "指标与双语术语"),
+    "evidence": ("工作站核查", "复现与数据"),
 }
 
 
@@ -49,7 +51,7 @@ def hero(title, lead, label, actions=""):
 def parse_article(path):
     title, lead, rest = path.read_text().strip().split("\n\n", 2)
     md = markdown.Markdown(extensions=["tables", "toc", "fenced_code"],
-                           extension_configs={"toc": {"slugify": markdown.extensions.toc.slugify_unicode}})
+                           extension_configs={"toc": {"slugify": slugify_unicode}})
     body = md.convert(rest)
     def rebase(m):
         url = m.group(1)
@@ -62,7 +64,7 @@ def parse_article(path):
     body = re.sub(r'href="([^"]+)"', rebase, body)
     body = body.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
     toc = "".join(link("#" + s["id"], s["name"]) for s in md.toc_tokens)
-    return title.removeprefix("# "), lead.strip("*"), body, toc
+    return title.removeprefix("# "), lead.replace("**", ""), body, toc
 
 
 def chart(spec):
