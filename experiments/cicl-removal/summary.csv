@@ -1,0 +1,4 @@
+method,n,success_rate,success_sem,context_precision,context_recall,context_f1,context_mrr,avg_tokens,avg_tool_calls,avg_runtime_seconds
+CICL_full,250,1.0,0.0,0.196,0.326667,0.245,0.98,159.68,5.0,9.3e-05
+CICL_remove_random,250,1.0,0.0,0.179,0.238667,0.204571,0.716,127.6,4.0,6.2e-05
+CICL_remove_top,250,1.0,0.0,0.0,0.0,0.0,0.0,128.68,4.0,6.5e-05

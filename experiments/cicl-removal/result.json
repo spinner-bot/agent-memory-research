@@ -1,0 +1,25 @@
+{
+  "revision": "14fa65840b84e5a816baeac5e80b2076f12c950f",
+  "python": "3.10.12",
+  "hash_seed": "0",
+  "generator_seed": 7,
+  "removal_seed": 11,
+  "budget": 400,
+  "rules": 50,
+  "tasks": 250,
+  "local_context_f1": {
+    "CICL_full": 0.245,
+    "CICL_remove_random": 0.204571,
+    "CICL_remove_top": 0.0
+  },
+  "paper_table_4": {
+    "CICL_full": 0.245,
+    "CICL_remove_random": 0.205,
+    "CICL_remove_top": 0.0
+  },
+  "full_minus_top_cluster_bootstrap_95pct": [
+    0.239,
+    0.25
+  ],
+  "bootstrap_unit": "rule, 5000 paired resamples, seed 20261202"
+}
