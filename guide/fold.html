@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把子任务从活跃上下文里折叠起来 · 智能体记忆研究</title><link rel="stylesheet" href="assets/guide.css">
+<script src="assets/guide.js" defer></script></head><body>
+<a class="skip" href="#main">跳至正文</a><header class="top"><div class="wrap"><a class="brand" href="index.html">智能体记忆研究</a><nav class="nav" aria-label="主导航"><a href="index.html">研读入口</a> <a href="landscape.html">领域图谱</a> <a href="directions.html">选题评估</a> <a href="sources.html">资料索引</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="meta">P04 · FoldGRPO · ICML 2026 · PMLR 306</div><h1>把子任务从活跃上下文里折叠起来</h1><p class="intro">阅读十个网页时，主线程通常只需知道每次调查的结果和证据位置。Context Folding 让智能体显式决定何时进入一段局部工作、何时把结果交回主线程。论文把这种控制流与训练时的上下文重建结合起来。</p><div class="actions"><a href="https://proceedings.mlr.press/v306/sun26x.html">原始出版记录</a><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/sun26x/sun26x.pdf">官方 PDF</a><a href="https://github.com/sunnweiwei/FoldAgent">作者代码</a></div></div></section><main id="main" class="wrap"><div class="reading"><article><section class="panel"><h2>通过上下文折叠扩展长程智能体</h2><p class="muted" lang="en">Scaling Long-Horizon Agent via Context Folding</p><p><strong>中文摘要释义</strong>　智能体把局部工作放进分支，完成后只将结果送回主线程。作者以强化学习训练何时进入和退出分支，并为不当分支行为提供过程反馈。在研究检索和软件工程任务中，系统能用较小的活跃窗口维持有竞争力的任务表现。</p><ol class="flow" aria-label="方法流程"><li>主任务规划</li><li>分支执行</li><li>返回并折叠</li><li>主线程继续</li></ol></section><div class="prose"><h2 id="一次折叠如何工作">一次折叠如何工作</h2>
+<ol>
+<li>主线程给出子目标并调用 branch。用子目标约束接下来的工具交互。</li>
+<li>分支展开检索、阅读或编辑，保留执行所需过程；执行态限制继续创建嵌套分支。</li>
+<li>return 把简短结果交回。后面的主线程动作只需读取折叠后的历史。训练计算动作概率时，同样重建该 token 在采样时真正可见的上下文。</li>
+</ol>
+<p>若训练时把已经折掉的内容重新喂回模型，就会让训练和部署在不同信息条件下估计同一动作。FoldGRPO 用最终结果和过程惩罚共同训练策略：主线程过长时抑制非分支动作，另用判断器识别偏离子任务的分支。工具返回 token 在策略损失中被掩码。<a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/sun26x/sun26x.pdf">原文 §3–4、图 2</a></p>
+<h2 id="读懂10-倍">读懂“10 倍”</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Seed-OSS-36B 条件</th>
+<th style="text-align: right;">峰值窗口</th>
+<th style="text-align: right;">BrowseComp-Plus Pass@1</th>
+<th style="text-align: right;">SWE-bench Verified Pass@1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ReAct + GRPO</td>
+<td style="text-align: right;">327K</td>
+<td style="text-align: right;">0.540</td>
+<td style="text-align: right;">0.574</td>
+</tr>
+<tr>
+<td>摘要 + GRPO</td>
+<td style="text-align: right;">32K</td>
+<td style="text-align: right;">0.527</td>
+<td style="text-align: right;">0.550</td>
+</tr>
+<tr>
+<td>折叠 + 普通 GRPO</td>
+<td style="text-align: right;">32K</td>
+<td style="text-align: right;">0.567</td>
+<td style="text-align: right;">0.564</td>
+</tr>
+<tr>
+<td>折叠 + FoldGRPO</td>
+<td style="text-align: right;">32K</td>
+<td style="text-align: right;">0.620</td>
+<td style="text-align: right;">0.580</td>
+</tr>
+</tbody>
+</table></div>
+<p>前一列评测 150 项，后一列 500 项。32K×10 表示可分段使用的预算。最后一行在 SWE 上平均调用工具 96.5 次，长窗口 ReAct + GRPO 为 55.4 次。峰值窗口、整题累计输入、工具费用与完成时间需要分别记录。对训练过的长窗口基线，SWE 的观察差距只有 0.6 个百分点。<a href="https://proceedings.mlr.press/v306/sun26x.html">原文表 1–2</a></p>
+<h2 id="如何迁移与复现">如何迁移与复现</h2>
+<p>设一个分支检查订单状态，交回“已退款”，却丢失订单号。下一次遇到同名客户时，主线程很难核对。可在同一轨迹上交替使用裸摘要、带原文指针的摘要、可重新展开的分支；观察何时重新读取，以及重读前是否已发生错误动作。这是面向本项目的延伸实验。</p>
+<p>作者仓库说明训练代码是基于 verl 的公开重实现，与论文训练代码可能有差异。复跑主表还要准备搜索语料、索引、嵌入模型与对应执行环境。本轮保留固定提交和资源入口；直接照抄 32K 峰值无法复现整题成本。与 StateComp 连读，可比较依据子任务边界折叠和依据状态延迟压缩的差别。<a href="https://github.com/sunnweiwei/FoldAgent/tree/58a2d6964ecebe99940529eace50a0558901b8a5">作者代码与环境</a></p></div><figure class="chart"><h2>BrowseComp-Plus · Pass@1</h2><p>Seed-OSS-36B，150 题。前三种配置的计算和窗口条件见正文。</p><div class="bar"><span>长窗 ReAct + GRPO</span><span aria-hidden="true" class="track"><i style="width:54.00%"></i></span><output>0.540</output></div><div class="bar"><span>摘要 + GRPO</span><span aria-hidden="true" class="track"><i style="width:52.70%"></i></span><output>0.527</output></div><div class="bar"><span>折叠 + FoldGRPO</span><span aria-hidden="true" class="track"><i style="width:62.00%"></i></span><output>0.620</output></div></figure></article><aside class="aside" aria-label="本页索引"><b>本页内容</b><a href="#一次折叠如何工作">一次折叠如何工作</a><a href="#读懂10-倍">读懂“10 倍”</a><a href="#如何迁移与复现">如何迁移与复现</a><hr><a href="../research/notes/fold.md">查看研读底稿</a><a href="sources.html">查看资料索引</a></aside></div></main>
+<footer class="foot"><div class="wrap"><a href="index.html">返回研读入口</a> <a href="methods.html">实验方法与术语</a> <a href="sources.html">原文与数据</a> · 2026-12-02</div></footer></body></html>
