@@ -1,0 +1,498 @@
+{
+  "date": "2026-12-02",
+  "scope": "探索性广搜六组、反证与先行工作检索六组；保留每组前十条可解析结果。入选另见 catalog/field.json。",
+  "queries": [
+    {
+      "query": "2026 agent memory benchmark memory agent action utility negative transfer cross task experience ReasoningBank memory self improvement empirical memory reuse negative cases",
+      "results": [
+        {
+          "title": "Published as a workshop paper in Lifelong Agent @ ICLR 2026",
+          "url": "https://openreview.net/attachment?id=MSXbrNExax&name=pdf#page=1"
+        },
+        {
+          "title": "When Continual Learning Moves to Memory: A Study of Experience Reuse in LLM Agents",
+          "url": "https://arxiv.org/abs/2604.27003"
+        },
+        {
+          "title": "MemTransfer: Benchmarking Memory Beyond Matched Experience in Embodied Decision-Making",
+          "url": "https://arxiv.org/abs/2609.32313"
+        },
+        {
+          "title": "Experience Is Not Evidence: Coverage-Calibrated Memory Reuse for Tool-Using Agents | acceptodds",
+          "url": "https://acceptodds.com/papers/iclr2027-19086"
+        },
+        {
+          "title": "The Epistemics of Agent Memory: Measuring, and Governing, the Consolidation Decision in Long-Horizon LLM Agents",
+          "url": "https://arxiv.org/abs/2609.33013"
+        },
+        {
+          "title": "EvoMemBench: Benchmarking Agent Memory from a Self-Evolving Perspective",
+          "url": "https://arxiv.org/abs/2605.18421"
+        },
+        {
+          "title": "[Paper Note] EvoMemBench: Benchmarking Agent Memory from a Self-Evolving Perspective",
+          "url": "https://en.papernotes.org/NeurIPS2026/llm_agent/evomembench_benchmarking_agent_memory_from_a_self_evolving_perspective/"
+        },
+        {
+          "title": "<table id=\"e1\">",
+          "url": "https://aclanthology.org/2026.acl-long.952.pdf#page=8"
+        },
+        {
+          "title": "When Continual Learning Moves to Memory: A Study of Experience Reuse in LLM Agents",
+          "url": "https://app.cochat.ai/papers/10.48550/arxiv.2604.27003"
+        },
+        {
+          "title": "Benchmarking Agent Memory in Interdependent Multi-Session Agentic Tasks | OpenReview",
+          "url": "https://cseweb.ucsd.edu/~jmcauley/reviews/icml26b.pdf#page=8"
+        }
+      ]
+    },
+    {
+      "query": "2026 long term agent memory benchmark full context simple baselines LoCoMo LongMemEval 2026 memory retrieval agent benchmark BEAM MemoryAgentBench LongMemEval site:arxiv.org",
+      "results": [
+        {
+          "title": "Storage Is Not Memory: A Retrieval-Centered Architecture for Agent Recall",
+          "url": "https://arxiv.org/abs/2605.04897"
+        },
+        {
+          "title": "Long-Term Agent Memory through Complementary Curation and Consolidation",
+          "url": "https://arxiv.org/abs/2610.39790"
+        },
+        {
+          "title": "LongMemEval-V2: Evaluating Long-Term Agent Memory Toward Experienced Colleagues",
+          "url": "https://arxiv.org/abs/2605.12493"
+        },
+        {
+          "title": "Supra Cognitive Modes: A Routed Architecture for Agent Memory",
+          "url": "https://arxiv.org/abs/2607.19096"
+        },
+        {
+          "title": "PersonalAI: A Systematic Comparison of Knowledge Graph Storage and Retrieval Approaches for Personalized LLM agents",
+          "url": "https://arxiv.org/pdf/2506.17001#page=1"
+        },
+        {
+          "title": "MemLens: A Value-Aware Memory Management System with Interactive Analytics for LLM-based Agents",
+          "url": "https://arxiv.org/pdf/2607.25992#page=4"
+        },
+        {
+          "title": "Memory-Augmented Architecture for Long-Term Context Handling in Large Language Models",
+          "url": "https://arxiv.org/pdf/2506.18271#page=3"
+        },
+        {
+          "title": "From Prompt Injections to Protocol Exploits: Threats in LLM-Powered AI Agents Workflows",
+          "url": "https://arxiv.org/pdf/2506.23260#page=32"
+        },
+        {
+          "title": "MemLens: A Value-Aware Memory Management System with Interactive Analytics for LLM-based Agents",
+          "url": "https://arxiv.org/pdf/2607.25992#page=1"
+        },
+        {
+          "title": "Data Agents: Agentic Data Systems",
+          "url": "https://arxiv.org/pdf/2609.24137#page=6"
+        }
+      ]
+    },
+    {
+      "query": "2026 long horizon context compression agent retrieval reversible AgentFold Focus ACON context compression failure LongCLI-Bench context folding site:arxiv.org",
+      "results": [
+        {
+          "title": "ACON: Optimizing Context Compression for Long-horizon LLM Agents",
+          "url": "https://arxiv.org/abs/2510.00615"
+        },
+        {
+          "title": "Adapting Context Compression for Long-Horizon Agents with Counterfactual Continuations",
+          "url": "https://arxiv.org/abs/2609.36526"
+        },
+        {
+          "title": "Active Context Compression: Autonomous Memory Management in LLM Agents",
+          "url": "https://arxiv.org/abs/2601.07190"
+        },
+        {
+          "title": "When Can Agents Forget Their Reasoning? ICLR for Long-Horizon Agent Context Compression",
+          "url": "https://arxiv.org/abs/2609.29875"
+        },
+        {
+          "title": "AttnCompress: Dynamic Attention-Guided Trajectory Compression for Software Engineering Agents",
+          "url": "https://arxiv.org/pdf/2609.08318#page=2"
+        },
+        {
+          "title": "AttnCompress: Dynamic Attention-Guided Trajectory Compression for Software Engineering Agents",
+          "url": "https://arxiv.org/pdf/2609.08318#page=9"
+        },
+        {
+          "title": "AttnCompress: Dynamic Attention-Guided Trajectory Compression for Software Engineering Agents",
+          "url": "https://arxiv.org/pdf/2609.08318#page=3"
+        },
+        {
+          "title": "AttnCompress: Dynamic Attention-Guided Trajectory Compression for Software Engineering Agents",
+          "url": "https://arxiv.org/pdf/2609.08318#page=14"
+        },
+        {
+          "title": "AttnCompress: Dynamic Attention-Guided Trajectory Compression for Software Engineering Agents",
+          "url": "https://arxiv.org/pdf/2609.08318#page=12"
+        },
+        {
+          "title": "AttnCompress: Dynamic Attention-Guided Trajectory Compression for Software Engineering Agents",
+          "url": "https://arxiv.org/pdf/2609.08318#page=6"
+        }
+      ]
+    },
+    {
+      "query": "2026 agent procedural memory experience reuse negative transfer benchmark memory hurts agents G-Memory Memp agent working memory rollback empirical site:arxiv.org",
+      "results": [
+        {
+          "title": "When Continual Learning Moves to Memory: A Study of Experience Reuse in LLM Agents",
+          "url": "https://arxiv.org/abs/2604.27003"
+        },
+        {
+          "title": "Managing Procedural Memory in LLM Agents: Control, Adaptation, and Evaluation",
+          "url": "https://arxiv.org/abs/2606.23127"
+        },
+        {
+          "title": "MemTransfer: Benchmarking Memory Beyond Matched Experience in Embodied Decision-Making",
+          "url": "https://arxiv.org/abs/2609.32313"
+        },
+        {
+          "title": "The Epistemics of Agent Memory: Measuring, and Governing, the Consolidation Decision in Long-Horizon LLM Agents",
+          "url": "https://arxiv.org/abs/2609.33013"
+        },
+        {
+          "title": "EnvPilot: Systematic Design and Evaluation of an Experience-Augmented Agent for Software Environment Setup",
+          "url": "https://arxiv.org/pdf/2609.07357#page=1"
+        },
+        {
+          "title": "EnvPilot: Systematic Design and Evaluation of an Experience-Augmented Agent for Software Environment Setup",
+          "url": "https://arxiv.org/pdf/2609.07357#page=17"
+        },
+        {
+          "title": "EnvPilot: Systematic Design and Evaluation of an Experience-Augmented Agent for Software Environment Setup",
+          "url": "https://arxiv.org/pdf/2609.07357#page=6"
+        },
+        {
+          "title": "EnvPilot: Systematic Design and Evaluation of an Experience-Augmented Agent for Software Environment Setup",
+          "url": "https://arxiv.org/pdf/2609.07357#page=3"
+        },
+        {
+          "title": "EnvPilot: Systematic Design and Evaluation of an Experience-Augmented Agent for Software Environment Setup",
+          "url": "https://arxiv.org/pdf/2609.07357#page=2"
+        },
+        {
+          "title": "Data Agents: Agentic Data Systems",
+          "url": "https://arxiv.org/pdf/2609.24137#page=13"
+        }
+      ]
+    },
+    {
+      "query": "2026 agent memory write forgetting temporal contradiction invalidation updates benchmark abstention memory stale facts agent site:arxiv.org",
+      "results": [
+        {
+          "title": "STALE: Can LLM Agents Know When Their Memories Are No Longer Valid?",
+          "url": "https://arxiv.org/abs/2605.06527"
+        },
+        {
+          "title": "Supersede: Diagnosing and Training the Memory-Update Gap in LLM Agents",
+          "url": "https://arxiv.org/abs/2606.27472"
+        },
+        {
+          "title": "Agents Don't Just Agree, They Remember: Benchmarking Persistent Sycophancy in Stateful Personal Agents",
+          "url": "https://arxiv.org/abs/2607.10526"
+        },
+        {
+          "title": "TRACE: Governing Memory Validity in Evolving Multi-Agent Systems",
+          "url": "https://arxiv.org/abs/2609.33517"
+        },
+        {
+          "title": "Lineage-Aware Memory Governance: A Derivation-Gated Framework for Privacy-Preserving Column-Level Access Control in Enterprise AI Agents",
+          "url": "https://arxiv.org/pdf/2610.07258#page=1"
+        },
+        {
+          "title": "Data Agents: Agentic Data Systems",
+          "url": "https://arxiv.org/pdf/2609.24137#page=7"
+        },
+        {
+          "title": "A Survey on Autonomy-Induced Security Risks in Large Model-Based Agents",
+          "url": "https://arxiv.org/pdf/2506.23844#page=9"
+        },
+        {
+          "title": "Semantic Fusion: Verifiable Alignment in Decentralized Multi-Agent Systems",
+          "url": "https://arxiv.org/pdf/2601.12580#page=18"
+        },
+        {
+          "title": "A Survey on Autonomy-Induced Security Risks in Large Model-Based Agents",
+          "url": "https://arxiv.org/pdf/2506.23844#page=13"
+        },
+        {
+          "title": "Towards Pervasive Distributed Agentic Generative AI -- A State of The Art",
+          "url": "https://arxiv.org/pdf/2506.13324#page=24"
+        }
+      ]
+    },
+    {
+      "query": "2026 parametric memory agents latent memory recurrent MemoryLLM LongMem Titans RAG comparison LoCoMo cost agent memory evaluation site:arxiv.org",
+      "results": [
+        {
+          "title": "Beyond the Context Window: A Cost-Performance Analysis of Fact-Based Memory vs. Long-Context LLMs for Persistent Agents",
+          "url": "https://arxiv.org/abs/2603.04814"
+        },
+        {
+          "title": "RPMem: Learning Long-Term Recurrent Parametric Memory Across Sessions for LLM Agents",
+          "url": "https://arxiv.org/abs/2609.23466"
+        },
+        {
+          "title": "Scaling Self-Evolving Agents via Parametric Memory",
+          "url": "https://arxiv.org/abs/2606.04536"
+        },
+        {
+          "title": "MemoryCPT: An End-to-End Agent Memory Framework for Cost-Performance Trade-off",
+          "url": "https://arxiv.org/abs/2608.04843"
+        },
+        {
+          "title": "PersonalAI: A Systematic Comparison of Knowledge Graph Storage and Retrieval Approaches for Personalized LLM agents",
+          "url": "https://arxiv.org/pdf/2506.17001#page=1"
+        },
+        {
+          "title": "PersonalAI: A Systematic Comparison of Knowledge Graph Storage and Retrieval Approaches for Personalized LLM agents",
+          "url": "https://arxiv.org/pdf/2506.17001#page=6"
+        },
+        {
+          "title": "EnvPilot: Systematic Design and Evaluation of an Experience-Augmented Agent for Software Environment Setup",
+          "url": "https://arxiv.org/pdf/2609.07357#page=25"
+        },
+        {
+          "title": "MemLens: A Value-Aware Memory Management System with Interactive Analytics for LLM-based Agents",
+          "url": "https://arxiv.org/pdf/2607.25992#page=1"
+        },
+        {
+          "title": "MemLens: A Value-Aware Memory Management System with Interactive Analytics for LLM-based Agents",
+          "url": "https://arxiv.org/pdf/2607.25992#page=2"
+        },
+        {
+          "title": "Towards Pervasive Distributed Agentic Generative AI -- A State of The Art",
+          "url": "https://arxiv.org/pdf/2506.13324#page=5"
+        }
+      ]
+    },
+    {
+      "query": "agent memory compression counterfactual continuation cost matched rollback recoverable evidence lazy rehydration context compression agent eviction Action sufficiency negative results site:arxiv.org",
+      "results": [
+        {
+          "title": "What Eviction Destroys: A Restore-Counterfactual Audit of Forgetting in Agent Memory",
+          "url": "https://arxiv.org/abs/2609.08279"
+        },
+        {
+          "title": "AttnCompress: Dynamic Attention-Guided Trajectory Compression for Software Engineering Agents",
+          "url": "https://arxiv.org/pdf/2609.08318#page=3"
+        },
+        {
+          "title": "AttnCompress: Dynamic Attention-Guided Trajectory Compression for Software Engineering Agents",
+          "url": "https://arxiv.org/pdf/2609.08318#page=16"
+        },
+        {
+          "title": "AttnCompress: Dynamic Attention-Guided Trajectory Compression for Software Engineering Agents",
+          "url": "https://arxiv.org/pdf/2609.08318#page=12"
+        },
+        {
+          "title": "Bounded Autonomy and Verifiable Safety for Agentic AI Enabled Automation",
+          "url": "https://arxiv.org/pdf/2610.08815#page=15"
+        },
+        {
+          "title": "AttnCompress: Dynamic Attention-Guided Trajectory Compression for Software Engineering Agents",
+          "url": "https://arxiv.org/pdf/2609.08318#page=14"
+        },
+        {
+          "title": "AttnCompress: Dynamic Attention-Guided Trajectory Compression for Software Engineering Agents",
+          "url": "https://arxiv.org/pdf/2609.08318#page=9"
+        }
+      ]
+    },
+    {
+      "query": "agent memory stale temporal invalidation provenance update cost ask before acting benchmark LongMemEval STALE Supersede Chronicle benchmark action outcome site:arxiv.org",
+      "results": [
+        {
+          "title": "Supersede: Diagnosing and Training the Memory-Update Gap in LLM Agents",
+          "url": "https://arxiv.org/abs/2606.27472"
+        },
+        {
+          "title": "A Survey on Autonomy-Induced Security Risks in Large Model-Based Agents",
+          "url": "https://arxiv.org/pdf/2506.23844#page=9"
+        },
+        {
+          "title": "return null",
+          "url": "https://arxiv.org/pdf/1407.5714#page=11"
+        },
+        {
+          "title": "Semantic Fusion: Verifiable Alignment in Decentralized Multi-Agent Systems",
+          "url": "https://arxiv.org/pdf/2601.12580#page=5"
+        },
+        {
+          "title": "Lineage-Aware Memory Governance: A Derivation-Gated Framework for Privacy-Preserving Column-Level Access Control in Enterprise AI Agents",
+          "url": "https://arxiv.org/pdf/2610.07258#page=2"
+        },
+        {
+          "title": "Stop Means Stop: Measuring and Repairing the Enforcement Gap in Agent-Framework Control Primitives",
+          "url": "https://arxiv.org/pdf/2607.14166#page=24"
+        },
+        {
+          "title": "Lineage-Aware Memory Governance: A Derivation-Gated Framework for Privacy-Preserving Column-Level Access Control in Enterprise AI Agents",
+          "url": "https://arxiv.org/pdf/2610.07258#page=1"
+        }
+      ]
+    },
+    {
+      "query": "agent experience memory harmful negative transfer coverage calibrated trustworthy retrieval tool-using agents memory transfer select experiences null no memory condition site:arxiv.org",
+      "results": [
+        {
+          "title": "A Survey on Autonomy-Induced Security Risks in Large Model-Based Agents",
+          "url": "https://arxiv.org/pdf/2506.23844#page=9"
+        },
+        {
+          "title": "A Survey on Autonomy-Induced Security Risks in Large Model-Based Agents",
+          "url": "https://arxiv.org/pdf/2506.23844#page=13"
+        },
+        {
+          "title": "Aligning LLM agents with human learning and adjustment behavior: a dual agent approach",
+          "url": "https://arxiv.org/pdf/2511.00993#page=9"
+        },
+        {
+          "title": "Aligning LLM agents with human learning and adjustment behavior: a dual agent approach",
+          "url": "https://arxiv.org/pdf/2511.00993#page=10"
+        },
+        {
+          "title": "## 1. Introduction",
+          "url": "https://arxiv.org/pdf/1811.08318#page=2"
+        },
+        {
+          "title": "Data Agents: Agentic Data Systems",
+          "url": "https://arxiv.org/pdf/2609.24137#page=13"
+        }
+      ]
+    },
+    {
+      "query": "latest November 2026 agent memory benchmarks november 2026 long horizon agent memory action outcomes episodic memory update benchmark site:arxiv.org",
+      "results": [
+        {
+          "title": "The Epistemics of Agent Memory: Measuring, and Governing, the Consolidation Decision in Long-Horizon LLM Agents",
+          "url": "https://arxiv.org/abs/2609.33013"
+        },
+        {
+          "title": "Remember When It Matters: Proactive Memory Agent for Long-Horizon Agents",
+          "url": "https://arxiv.org/abs/2607.08716"
+        },
+        {
+          "title": "Harness the Memory: A Holistic Evaluation of Memory Substrates in Memory Agents",
+          "url": "https://arxiv.org/abs/2608.15008"
+        },
+        {
+          "title": "Agent Memory: Characterization and System Implications of Stateful Long-Horizon Workloads",
+          "url": "https://arxiv.org/abs/2606.06448"
+        },
+        {
+          "title": "MemLens: A Value-Aware Memory Management System with Interactive Analytics for LLM-based Agents",
+          "url": "https://arxiv.org/pdf/2607.25992#page=1"
+        },
+        {
+          "title": "Act2Intention: A Benchmark For Developing Active Mobile Agents Through Inferring User Intention from GUI Actions",
+          "url": "https://arxiv.org/pdf/2608.14132#page=17"
+        },
+        {
+          "title": "Affective Agent: On-Device Personalized Intervention Reasoning for Wearable Systems",
+          "url": "https://arxiv.org/pdf/2609.12322#page=4"
+        },
+        {
+          "title": "Towards Pervasive Distributed Agentic Generative AI -- A State of The Art",
+          "url": "https://arxiv.org/pdf/2506.13324#page=24"
+        },
+        {
+          "title": "AttnCompress: Dynamic Attention-Guided Trajectory Compression for Software Engineering Agents",
+          "url": "https://arxiv.org/pdf/2609.08318#page=9"
+        },
+        {
+          "title": "Affective Agent: On-Device Personalized Intervention Reasoning for Wearable Systems",
+          "url": "https://arxiv.org/pdf/2609.12322#page=2"
+        }
+      ]
+    },
+    {
+      "query": "MemoryAgentBench LongMemEval LoCoMo Generative Agents MemGPT Reflexion Recurrent Memory Transformer benchmark original papers site:arxiv.org",
+      "results": [
+        {
+          "title": "Supra Cognitive Modes: A Routed Architecture for Agent Memory",
+          "url": "https://arxiv.org/abs/2607.19096"
+        },
+        {
+          "title": "Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Than We Thought",
+          "url": "https://arxiv.org/abs/2610.30755"
+        },
+        {
+          "title": "MemLens: A Value-Aware Memory Management System with Interactive Analytics for LLM-based Agents",
+          "url": "https://arxiv.org/pdf/2607.25992#page=4"
+        },
+        {
+          "title": "Lineage-Aware Memory Governance: A Derivation-Gated Framework for Privacy-Preserving Column-Level Access Control in Enterprise AI Agents",
+          "url": "https://arxiv.org/pdf/2610.07258#page=2"
+        },
+        {
+          "title": "A Survey on the Optimization of Large Language Model-based Agents",
+          "url": "https://arxiv.org/pdf/2503.12434#page=21"
+        },
+        {
+          "title": "Lüders et al. (2016) proposed an *evolvable* Neural Turing Machine (ENTM) that enables agents to store long-term memories by progressively allocating additional external memory components. The optimal structure for a continually learning network is found from an initially minimal configuration by evolving networks topology and weights. The ENTM configurations can perform one-shot learning of new associations and mitigate the effects of catastrophic forgetting during incremental learning tasks. A set of reported experiments in reinforcement learning tasks showed that the dynamic nature of the ENTM approach will cause the agents to continually expand its memory over time. This can lead to an unnecessary memory expansion that would slow down the learning process significantly. A possible solution to address this issue can be the introduction of cost functions for a more efficient memory allocation and use.",
+          "url": "https://arxiv.org/pdf/1802.07569#page=14"
+        },
+        {
+          "title": "Large Language Models for Code Generation from Multilingual Prompts: A Curated Benchmark and a Study on Code Quality",
+          "url": "https://arxiv.org/pdf/2607.14816#page=33"
+        },
+        {
+          "title": "AgentArcEval: An Architecture Evaluation Method for Foundation Model based Agents",
+          "url": "https://arxiv.org/pdf/2510.21031#page=20"
+        }
+      ]
+    },
+    {
+      "query": "when are agent memories worth the cost benchmark full context agent memory reranking simple baseline 2026 task success cost of memory site:arxiv.org",
+      "results": [
+        {
+          "title": "How Much Should an Agent Remember? Deployment Lessons from Self-Distilled Memory for LLM Agents",
+          "url": "https://arxiv.org/abs/2611.26361"
+        },
+        {
+          "title": "DolphinBench: Mapping the Pareto Frontier of Agent Memory",
+          "url": "https://arxiv.org/abs/2609.24971"
+        },
+        {
+          "title": "Remembering Has a Price: Learning Memory Worth under Resource Constraints",
+          "url": "https://arxiv.org/abs/2610.26453"
+        },
+        {
+          "title": "Delivered, Not Used: Evaluating Agent Memory at Its Point of Use",
+          "url": "https://arxiv.org/abs/2611.01718"
+        },
+        {
+          "title": "EnvPilot: Systematic Design and Evaluation of an Experience-Augmented Agent for Software Environment Setup",
+          "url": "https://arxiv.org/pdf/2609.07357#page=17"
+        },
+        {
+          "title": "Episodic memory governs choices: an RNN-based reinforcement learning model for decision-making task",
+          "url": "https://arxiv.org/pdf/2103.03679#page=9"
+        },
+        {
+          "title": "EnvPilot: Systematic Design and Evaluation of an Experience-Augmented Agent for Software Environment Setup",
+          "url": "https://arxiv.org/pdf/2609.07357#page=20"
+        },
+        {
+          "title": "MemLens: A Value-Aware Memory Management System with Interactive Analytics for LLM-based Agents",
+          "url": "https://arxiv.org/pdf/2607.25992#page=1"
+        },
+        {
+          "title": "arXiv:nlin/0201046v1  [nlin.AO]  24 Jan 2002",
+          "url": "https://arxiv.org/pdf/nlin/0201046#page=6"
+        },
+        {
+          "title": "EnvPilot: Systematic Design and Evaluation of an Experience-Augmented Agent for Software Environment Setup",
+          "url": "https://arxiv.org/pdf/2609.07357#page=13"
+        }
+      ]
+    }
+  ]
+}
