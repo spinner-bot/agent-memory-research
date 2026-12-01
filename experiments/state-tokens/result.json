@@ -1,0 +1,45 @@
+{
+  "source": "arXiv:2609.27298v1, Table A7",
+  "all": {
+    "tasks": 260,
+    "baseline": 698167232,
+    "agent": 332684702,
+    "summary": 554664,
+    "total": 333239366,
+    "saving_pct": 52.2694
+  },
+  "by_domain": {
+    "Code": {
+      "tasks": 80,
+      "baseline": 109624178,
+      "agent": 66919305,
+      "summary": 77381,
+      "total": 66996686,
+      "saving_pct": 38.8851
+    },
+    "Office": {
+      "tasks": 50,
+      "baseline": 59924344,
+      "agent": 26475291,
+      "summary": 43653,
+      "total": 26518944,
+      "saving_pct": 55.746
+    },
+    "Security": {
+      "tasks": 60,
+      "baseline": 358590823,
+      "agent": 159586199,
+      "summary": 267966,
+      "total": 159854165,
+      "saving_pct": 55.4216
+    },
+    "Web": {
+      "tasks": 70,
+      "baseline": 170027887,
+      "agent": 79703907,
+      "summary": 165664,
+      "total": 79869571,
+      "saving_pct": 53.0256
+    }
+  }
+}
