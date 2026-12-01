@@ -20,6 +20,6 @@
 
 ### 深入阅读
 
-- [多次压缩后何时回取原文](recovery.html)
-- [旧事实还可不可以驱动动作](validity.html)
-- [哪一次跨任务经验应当拒用](transfer.html)
+- [多次压缩后何时回取原文](../../guide/recovery.html)
+- [旧事实还可不可以驱动动作](../../guide/validity.html)
+- [哪一次跨任务经验应当拒用](../../guide/transfer.html)
