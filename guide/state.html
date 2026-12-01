@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一段历史在什么时候才适合压缩？ · 智能体记忆研究</title><link rel="stylesheet" href="assets/guide.css">
+<script src="assets/guide.js" defer></script></head><body>
+<a class="skip" href="#main">跳至正文</a><header class="top"><div class="wrap"><a class="brand" href="index.html">智能体记忆研究</a><nav class="nav" aria-label="主导航"><a href="index.html">研读入口</a> <a href="landscape.html">领域图谱</a> <a href="directions.html">选题评估</a> <a href="sources.html">资料索引</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="meta">P07 · StateComp · arXiv v1</div><h1>一段历史在什么时候才适合压缩？</h1><p class="intro">同一条工具返回，在等待核对时可能必须逐字保留，核对完成后才可安全替换。StateComp 把标签绑定在“历史片段、当前检查点”这一对输入上，因此同一片段可以随进度从 KEEP 转为 READY。</p><div class="actions"><a href="https://arxiv.org/abs/2609.27298v1">原始出版记录</a><a href="https://arxiv.org/pdf/2609.27298v1">官方 PDF</a></div></div></section><main id="main" class="wrap"><div class="reading"><article><section class="panel"><h2>学习长程智能体应在何时压缩历史</h2><p class="muted" lang="en">StateComp: Learning When to Compress History in Long Horizon Agents</p><p><strong>中文摘要释义</strong>　历史是否仍需保持原样，取决于当前执行状态。作者用两阶段标注产生 KEEP 和 READY 监督，在冻结语言模型的表示上学习路由，再把连续且足够大的 READY 片段替换为摘要。工作任务上的主要观察是累计 token 显著减少，整体奖励接近原始基线。</p><ol class="flow" aria-label="方法流程"><li>当前检查点</li><li>预测可替换性</li><li>连续片段门控</li><li>提交摘要</li></ol></section><div class="prose"><h2 id="标签路由与执行">标签、路由与执行</h2>
+<ol>
+<li>标注者先判断当前前缀是否已经含有足够证据，再核对时间边界。未来依赖只能否决不安全的正例；部署路由只能使用当时已看到的历史。</li>
+<li>冻结语言模型提取历史片段与当前状态的隐藏表示，用考虑类别不平衡的分类器预测 READY。限制每个输入视图的大小能降低表示提取成本，检查多个候选的总成本仍随候选数变化。</li>
+<li>分数至少 0.60 的相邻片段才可并为候选，KEEP 会切断区间。连续至少 4 次交互且源文至少 1,000 tokens 才调用摘要器。达到阈值与实际提交摘要是两个不同事件。</li>
+</ol>
+<p>举例：分数序列 0.82、0.77、0.54、0.80、0.78 即使总长超过 1,000 tokens，中间的 KEEP 仍把它拆成两段，两段都太短。假设五项均达标且总长满足门槛，才会触发。重写旧前缀还可能使其后的 KV 缓存失效，实际延迟需要直接测量。<a href="https://arxiv.org/html/2609.27298v1">原文 §3–4、式 2</a></p>
+<h2 id="算清-5227-的分母">算清 52.27% 的分母</h2>
+<p>WorkBuddyBench 完整 260 题，原始基线总量 698,167,232 tokens。新系统的主智能体使用 332,684,702，摘要器另用 554,664，合计 333,239,366。按四域计数在本地重算得到节省 52.2694%。原文均值奖励由 0.698701 变为 0.702556；其中 Security 略降。固定 Eval40 的跨方法比较与 260 题全集是两种不同口径。<a href="https://arxiv.org/pdf/2609.27298v1">附录表 A6–A9</a> · <a href="../experiments/state-tokens/result.json">本地复算</a></p>
+<p>原文另报表示提取 12.67 倍加速，配对计时只覆盖能同时跑两种表示的 7 个状态。它是子步骤计时。表 A5 给出的排序指标、某个操作点的精确率与召回率，以及实际部署的连续片段误删率，分别回答不同问题。<a href="https://arxiv.org/html/2609.27298v1">表 1、A5</a></p>
+<h2 id="一个值得先做的压力测试">一个值得先做的压力测试</h2>
+<p>固定检查点后，同时保留完整历史、提交摘要、提交可回取原文的摘要。随后随机揭示一个此前看似已解决的依赖，记录错误动作率、恢复次数、恢复延迟及累计 tokens。按轨迹而非片段划分训练与测试，避免同一事件在不同时间点同时出现在两边。即使平均奖励相似，也要检查少数发生不可恢复损失的任务。</p>
+<p><strong>复现判定。</strong> 原文与附录可取得，表 A7 算术已核对；当前未核实作者路由权重与完整可执行轨迹包。重建时应先索引按轨迹的划分、部署阈值和摘要器，再讨论复训。<a href="https://arxiv.org/abs/2609.27298v1">版本记录</a></p></div><figure class="chart"><h2>完整 260 题 · 累计用量</h2><p>单位为百万 tokens；压缩路线已计入摘要器。此处展示原始合计的四舍五入结果。</p><div class="bar"><span>完整历史</span><span aria-hidden="true" class="track"><i style="width:87.27%"></i></span><output>698.17</output></div><div class="bar"><span>StateComp</span><span aria-hidden="true" class="track"><i style="width:41.66%"></i></span><output>333.24</output></div></figure></article><aside class="aside" aria-label="本页索引"><b>本页内容</b><a href="#标签路由与执行">标签、路由与执行</a><a href="#算清-5227-的分母">算清 52.27% 的分母</a><a href="#一个值得先做的压力测试">一个值得先做的压力测试</a><hr><a href="../research/notes/state.md">查看研读底稿</a><a href="sources.html">查看资料索引</a></aside></div></main>
+<footer class="foot"><div class="wrap"><a href="index.html">返回研读入口</a> <a href="methods.html">实验方法与术语</a> <a href="sources.html">原文与数据</a> · 2026-12-02</div></footer></body></html>
